@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Work Archive &amp; Systems Case Studies — DEIADORA</title>
+<title>Work archive and systems case studies — DEIADORA</title>
 <meta name="description" content="Selected case studies in enterprise tech, AI transformation, content design systems, and regenerative systems architecture by Deiadora Blanche." />
 <meta name="robots" content="index, follow, noai, noimageai" />
 <meta name="tdm-reservation" content="1" />
@@ -16,14 +16,14 @@
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://deiadora.com/portfolio" />
-<meta property="og:title" content="Work Archive & Systems Case Studies — DEIADORA" />
+<meta property="og:title" content="Work archive and systems case studies — DEIADORA" />
 <meta property="og:description" content="Selected case studies in enterprise tech, AI transformation, content design systems, and regenerative systems architecture by Deiadora Blanche." />
 <meta property="og:image" content="https://deiadora.com/deiadora_banner_sm.jpeg" />
 
 <!-- Twitter / X Cards -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://deiadora.com/portfolio" />
-<meta name="twitter:title" content="Work Archive & Systems Case Studies — DEIADORA" />
+<meta name="twitter:title" content="Work archive and systems case studies — DEIADORA" />
 <meta name="twitter:description" content="Selected case studies in enterprise tech, AI transformation, content design systems, and regenerative systems architecture by Deiadora Blanche." />
 <meta name="twitter:image" content="https://deiadora.com/deiadora_banner_sm.jpeg" />
 
@@ -33,23 +33,21 @@
 <style>
 /* ===========================================================================
    DEIADORA — Portfolio Design Tokens
-   Unified with index.html core visual grammar
    =========================================================================== */
 :root {
   --base-font-size: 16px;
   --font-scale: 1;
 
-  /* Dark Theme */
   --bg:         #07080b;
   --bg-2:       #0d0d12;
   --fg:         #efe7d8;
-  --fg-dim:     rgba(239,231,216,0.72);
-  --fg-faint:   rgba(239,231,216,0.42);
+  --fg-dim:     rgba(239,231,216,0.74);
+  --fg-faint:   rgba(239,231,216,0.44);
   --fg-ghost:   rgba(239,231,216,0.18);
   --rule:       rgba(239,231,216,0.12);
   --rule-soft:  rgba(239,231,216,0.06);
   --accent:     #c9a227;
-  --panel-bg:   rgba(10,10,14,0.96);
+  --panel-bg:   #090a0e;
   --chip-bg:    rgba(239,231,216,0.04);
   --chip-bg-hi: rgba(239,231,216,0.09);
   --card-bg:    rgba(239,231,216,0.024);
@@ -62,17 +60,16 @@
 }
 
 :root[data-theme="light"] {
-  /* Light Theme */
   --bg:         #f7f5f0;
   --bg-2:       #efece4;
   --fg:         #1d1b18;
-  --fg-dim:     rgba(29,27,24,0.78);
-  --fg-faint:   rgba(29,27,24,0.50);
+  --fg-dim:     rgba(29,27,24,0.80);
+  --fg-faint:   rgba(29,27,24,0.52);
   --fg-ghost:   rgba(29,27,24,0.16);
   --rule:       rgba(29,27,24,0.14);
   --rule-soft:  rgba(29,27,24,0.07);
   --accent:     #9a6b14;
-  --panel-bg:   rgba(247,245,240,0.97);
+  --panel-bg:   #f7f5f0;
   --chip-bg:    rgba(29,27,24,0.038);
   --chip-bg-hi: rgba(29,27,24,0.08);
   --card-bg:    rgba(29,27,24,0.022);
@@ -86,154 +83,112 @@ body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
-  line-height: 1.6;
-  transition: background-color .4s ease, color .4s ease;
+  line-height: 1.65;
+  transition: background-color .35s ease, color .35s ease;
 }
 
-/* Accessibility & Focus States */
 :focus { outline: none; }
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-.sr-only {
-  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
-}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
 #skip {
   position: fixed; top: -100px; left: 16px; z-index: 100;
   background: var(--panel-bg); color: var(--fg); border: 1px solid var(--rule);
-  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em;
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em;
   padding: 0.6rem 1rem; border-radius: 3px; text-decoration: none;
   transition: top .2s ease;
 }
 #skip:focus { top: 16px; }
 
-/* Structural Container */
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+.wrap-reader { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
 
-/* Top Navigation Bar */
+/* Header */
 header.site-header {
   position: sticky; top: 0; z-index: 40;
   background: var(--bg);
   border-bottom: 1px solid var(--rule-soft);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  transition: background-color .4s ease, border-color .4s ease;
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 1.1rem 0;
+  padding: 1.05rem 0;
 }
 .brand-link {
   display: inline-flex; align-items: baseline; gap: 0.6rem;
   text-decoration: none; color: var(--fg);
 }
-.brand-link .mark {
-  font-family: var(--display); font-size: 1.35rem; line-height: 1; letter-spacing: 0.02em;
-}
+.brand-link .mark { font-family: var(--display); font-size: 1.35rem; line-height: 1; letter-spacing: 0.02em; }
 .brand-link .sub {
-  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em;
-  color: var(--fg-faint); text-transform: uppercase;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+  color: var(--fg-faint);
 }
-.nav-actions {
-  display: flex; align-items: center; gap: 0.6rem;
-}
+.nav-actions { display: flex; align-items: center; gap: 0.6rem; }
 .btn-nav {
   appearance: none; cursor: pointer; text-decoration: none;
   background: var(--chip-bg); border: 1px solid var(--rule-soft); color: var(--fg-dim);
-  font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
-  padding: 0.42rem 0.75rem; border-radius: 3px;
+  font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+  padding: 0.44rem 0.78rem; border-radius: 3px;
   display: inline-flex; align-items: center; gap: 0.4rem;
   transition: background .2s ease, color .2s ease, border-color .2s ease;
   line-height: 1.1;
 }
 .btn-nav:hover { background: var(--chip-bg-hi); color: var(--fg); border-color: var(--rule); }
-.btn-nav.active { color: var(--fg); border-color: var(--state); background: var(--chip-bg-hi); }
-.btn-nav .kbd { font-family: var(--mono); font-size: 0.6rem; opacity: .55; }
+.btn-nav .kbd { font-family: var(--mono); font-size: 0.62rem; opacity: .55; }
 
-/* Hero Section */
-.hero {
-  padding: 4.8rem 0 3.2rem;
-  border-bottom: 1px solid var(--rule-soft);
-}
+/* Hero */
+.hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule-soft); }
 .hero-tag {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 1.1rem;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
+  color: var(--accent); margin-bottom: 1rem;
 }
-.hero-tag .dot {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-}
+.hero-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .hero h1 {
-  font-family: var(--sans); font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-family: var(--sans); font-size: clamp(2rem, 4.2vw, 3.1rem);
   font-weight: 600; line-height: 1.15; letter-spacing: -0.02em;
   margin: 0 0 1.2rem; max-width: 820px;
 }
 .hero p.lead {
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  color: var(--fg-dim); max-width: 760px; margin: 0 0 2rem;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  color: var(--fg-dim); max-width: 760px; margin: 0 0 1.8rem;
   line-height: 1.7;
 }
 .hero-meta-row {
-  display: flex; flex-wrap: wrap; gap: 1.8rem; align-items: center;
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
-  color: var(--fg-faint); text-transform: uppercase;
+  display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em;
+  color: var(--fg-faint);
   padding-top: 1.2rem; border-top: 1px solid var(--rule-soft);
 }
 .hero-meta-row span b { color: var(--fg); font-weight: 500; }
 
-/* Filter & Tier Indicator Strip */
+/* Filter Strip */
 .filter-strip {
-  position: sticky; top: 57px; z-index: 30;
+  position: sticky; top: 56px; z-index: 30;
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
-  padding: 0.8rem 0;
-  transition: background-color .4s ease;
+  padding: 0.75rem 0;
 }
-.filter-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; overflow-x: auto;
-}
-.filter-tabs {
-  display: flex; gap: 0.35rem; align-items: center;
-}
+.filter-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; overflow-x: auto; }
+.filter-tabs { display: flex; gap: 0.35rem; align-items: center; }
 .f-tab {
   appearance: none; cursor: pointer; background: transparent; border: 0;
-  color: var(--fg-faint); font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
-  padding: 0.35rem 0.75rem; border-radius: 3px; white-space: nowrap;
+  color: var(--fg-faint); font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+  padding: 0.38rem 0.78rem; border-radius: 3px; white-space: nowrap;
   transition: color .2s ease, background .2s ease;
 }
 .f-tab:hover { color: var(--fg); }
 .f-tab.active { background: var(--chip-bg-hi); color: var(--fg); font-weight: 600; }
-.f-count {
-  font-family: var(--mono); font-size: 0.62rem; color: var(--fg-faint); margin-left: 0.25rem;
-}
+.f-count { font-family: var(--mono); font-size: 0.65rem; color: var(--fg-faint); margin-left: 0.25rem; }
 
 /* Tier Sections */
-.tier-section {
-  padding: 4.2rem 0 2rem;
-}
-.tier-header {
-  margin-bottom: 2.2rem;
-  display: flex; flex-direction: column; gap: 0.35rem;
-}
+.tier-section { padding: 4rem 0 1.8rem; }
+.tier-header { margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .tier-num {
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em;
-  color: var(--accent); text-transform: uppercase;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  color: var(--accent);
 }
-.tier-header h2 {
-  font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em;
-  margin: 0; color: var(--fg);
-}
-.tier-header p {
-  margin: 0; font-size: 0.88rem; color: var(--fg-dim); max-width: 640px;
-}
+.tier-header h2 { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.01em; margin: 0; color: var(--fg); }
+.tier-header p { margin: 0; font-size: 0.9rem; color: var(--fg-dim); max-width: 660px; }
 
 /* Case Study Grid & Cards */
 .case-grid {
@@ -248,44 +203,32 @@ header.site-header {
   padding: 1.6rem;
   display: flex; flex-direction: column; justify-content: space-between;
   transition: border-color .25s ease, background-color .25s ease, transform .2s ease;
-  position: relative;
 }
 .case-card:hover {
   border-color: var(--rule);
   background: var(--chip-bg);
   transform: translateY(-2px);
 }
-.case-top { margin-bottom: 1.4rem; }
+.case-top { margin-bottom: 1.3rem; }
 .case-badge-row {
   display: flex; align-items: center; justify-content: space-between;
   gap: 0.5rem; margin-bottom: 0.85rem;
 }
 .case-client {
-  font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.06em; color: var(--accent);
 }
-.case-year {
-  font-family: var(--mono); font-size: 0.62rem; color: var(--fg-faint);
-}
-.case-card h3 {
-  font-size: 1.25rem; font-weight: 600; line-height: 1.3;
-  margin: 0 0 0.65rem; color: var(--fg);
-}
-.case-card p.case-summary {
-  font-size: 0.86rem; color: var(--fg-dim); line-height: 1.6;
-  margin: 0 0 1rem;
-}
-.case-tags {
-  display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem;
-}
+.case-year { font-family: var(--mono); font-size: 0.66rem; color: var(--fg-faint); }
+.case-card h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.3; margin: 0 0 0.65rem; color: var(--fg); }
+.case-card p.case-summary { font-size: 0.88rem; color: var(--fg-dim); line-height: 1.6; margin: 0 0 1rem; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
 .case-tag {
-  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.06em;
-  text-transform: uppercase; padding: 0.25rem 0.45rem; border-radius: 2px;
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.03em;
+  padding: 0.25rem 0.48rem; border-radius: 2px;
   background: var(--chip-bg); border: 1px solid var(--rule-soft);
   color: var(--fg-faint);
 }
 
-/* Card Actions */
 .case-actions {
   display: flex; align-items: center; justify-content: space-between;
   padding-top: 1rem; border-top: 1px solid var(--rule-soft);
@@ -293,7 +236,7 @@ header.site-header {
 }
 .case-trigger {
   appearance: none; cursor: pointer; background: transparent; border: 0; padding: 0;
-  color: var(--fg); font-family: var(--sans); font-size: 0.78rem; font-weight: 600;
+  color: var(--fg); font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
   display: inline-flex; align-items: center; gap: 0.4rem;
   transition: color .2s ease;
 }
@@ -301,35 +244,28 @@ header.site-header {
 .case-trigger .arrow { font-family: var(--mono); transition: transform .2s ease; }
 .case-card:hover .case-trigger .arrow { transform: translateX(3px); }
 
-/* Peer Endorsement / Testimonial Pairing within Cards */
 .card-quote {
   margin-top: 1rem; padding: 0.85rem 0.95rem;
   border-left: 2px solid var(--rule);
   background: var(--chip-bg);
   border-radius: 0 3px 3px 0;
-  font-size: 0.78rem; font-style: italic; color: var(--fg-dim);
+  font-size: 0.8rem; font-style: italic; color: var(--fg-dim);
   line-height: 1.5;
 }
 .card-quote-author {
   display: block; margin-top: 0.4rem;
-  font-family: var(--mono); font-size: 0.62rem; font-style: normal;
-  text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-faint);
+  font-family: var(--mono); font-size: 0.64rem; font-style: normal;
+  color: var(--fg-faint);
 }
 
-/* Testimonial Constellation Section */
+/* Testimonials */
 .testimonials-section {
-  padding: 4.8rem 0;
+  padding: 4.5rem 0;
   border-top: 1px solid var(--rule);
   background: var(--bg-2);
 }
-.testi-header {
-  margin-bottom: 2.8rem; text-align: left;
-}
-.testi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.4rem;
-}
+.testi-header { margin-bottom: 2.4rem; text-align: left; }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
 .testi-card {
   background: var(--card-bg);
   border: 1px solid var(--rule-soft);
@@ -337,155 +273,215 @@ header.site-header {
   padding: 1.6rem;
   display: flex; flex-direction: column; justify-content: space-between;
 }
-.testi-text {
-  font-size: 0.88rem; line-height: 1.65; color: var(--fg-dim);
-  margin: 0 0 1.2rem; font-style: italic;
-}
-.testi-author {
-  display: flex; flex-direction: column; gap: 0.15rem;
-  border-top: 1px solid var(--rule-soft); padding-top: 0.85rem;
-}
-.testi-name {
-  font-size: 0.82rem; font-weight: 600; color: var(--fg);
-}
-.testi-role {
-  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em;
-  color: var(--fg-faint); text-transform: uppercase;
-}
+.testi-text { font-size: 0.88rem; line-height: 1.65; color: var(--fg-dim); margin: 0 0 1.2rem; font-style: italic; }
+.testi-author { display: flex; flex-direction: column; gap: 0.15rem; border-top: 1px solid var(--rule-soft); padding-top: 0.85rem; }
+.testi-name { font-size: 0.84rem; font-weight: 600; color: var(--fg); }
+.testi-role { font-family: var(--mono); font-size: 0.66rem; color: var(--fg-faint); }
 
-/* Reusable Case Study Modal / Full Reader Drawer */
-.modal-scrim {
-  position: fixed; inset: 0; z-index: 60;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  display: flex; justify-content: flex-end;
-  opacity: 0; pointer-events: none; transition: opacity .32s ease;
+/* ===========================================================================
+   FULL-PAGE CASE STUDY READER VIEW (Replaces narrow side drawer for full story)
+   =========================================================================== */
+.case-reader-view {
+  display: none;
+  min-height: 100vh;
+  background: var(--bg);
 }
-:root[data-theme="light"] .modal-scrim { background: rgba(30, 28, 24, 0.55); }
-.modal-scrim.open { opacity: 1; pointer-events: auto; }
+.case-reader-view.open { display: block; }
+body.reading-case #portfolio-index { display: none; }
 
-.modal-drawer {
-  width: min(780px, 94vw); height: 100%;
-  background: var(--panel-bg);
-  border-left: 1px solid var(--rule);
-  transform: translateX(101%);
-  transition: transform .42s cubic-bezier(.2,.85,.2,1);
-  display: flex; flex-direction: column;
-  overflow: hidden;
-}
-.modal-scrim.open .modal-drawer { transform: translateX(0); }
-
-.modal-head {
-  padding: 1.4rem 2rem;
+.reader-topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
   border-bottom: 1px solid var(--rule);
+  padding: 0.9rem 0;
+  backdrop-filter: blur(16px);
+}
+.reader-topbar-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-.modal-close {
-  appearance: none; cursor: pointer; background: transparent;
-  border: 1px solid var(--rule-soft); border-radius: 3px;
-  color: var(--fg-dim); font-family: var(--sans); font-size: 0.72rem; font-weight: 500;
-  padding: 0.45rem 0.75rem;
-  transition: color .2s ease, border-color .2s ease;
-}
-.modal-close:hover { color: var(--fg); border-color: var(--rule); }
+.reader-nav-group { display: flex; align-items: center; gap: 0.6rem; }
 
-.modal-body {
-  overflow-y: auto; padding: 2.4rem 2.2rem 4rem;
-  flex: 1; scrollbar-width: thin;
+.reader-article { padding: 3.5rem 0 5.5rem; }
+.r-eyebrow {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
+  color: var(--accent); margin-bottom: 0.7rem;
 }
-.modal-body::-webkit-scrollbar { width: 4px; }
-.modal-body::-webkit-scrollbar-thumb { background: var(--fg-ghost); border-radius: 4px; }
-
-/* Modal Content Architecture */
-.m-client {
-  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em;
-  color: var(--accent); text-transform: uppercase; margin-bottom: 0.4rem;
+.r-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem); font-weight: 600;
+  line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 1rem; color: var(--fg);
 }
-.m-title {
-  font-size: 1.85rem; font-weight: 600; line-height: 1.25;
-  margin: 0 0 1rem; color: var(--fg);
-}
-.m-meta-bar {
-  display: flex; flex-wrap: wrap; gap: 1.2rem;
-  padding: 0.85rem 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft);
-  font-family: var(--mono); font-size: 0.68rem; color: var(--fg-faint);
-  text-transform: uppercase; margin-bottom: 2rem;
-}
-.m-meta-bar span b { color: var(--fg); }
-.m-sec {
-  margin-bottom: 2.2rem;
-}
-.m-sec h4 {
-  font-size: 0.78rem; font-family: var(--mono); letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--state); margin: 0 0 0.85rem;
-}
-.m-sec p {
-  font-size: 0.94rem; line-height: 1.7; color: var(--fg-dim);
-  margin: 0 0 1rem;
-}
-.m-quote-box {
-  background: var(--chip-bg); border-left: 2px solid var(--accent);
-  padding: 1.2rem 1.4rem; border-radius: 0 4px 4px 0; margin: 1.6rem 0;
-}
-.m-quote-box p { font-style: italic; color: var(--fg); margin: 0; }
-.m-quote-box .cite {
-  display: block; font-family: var(--mono); font-size: 0.68rem;
-  font-style: normal; margin-top: 0.6rem; color: var(--fg-faint); text-transform: uppercase;
+.r-subtitle {
+  font-size: 1.1rem; color: var(--fg-dim); line-height: 1.65;
+  margin: 0 0 2rem;
 }
 
-/* Durability Pill Box */
-.m-durability-box {
-  background: var(--card-bg);
-  border: 1px solid var(--rule-soft);
-  border-radius: 4px;
-  padding: 1.1rem 1.3rem;
-  margin-bottom: 2rem;
+.r-meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.2rem; padding: 1.35rem; margin-bottom: 2.8rem;
+  background: var(--card-bg); border: 1px solid var(--rule); border-radius: 4px;
 }
-.m-durability-label {
-  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; display: block;
+.r-meta-item label {
+  display: block; font-family: var(--mono); font-size: 0.65rem;
+  letter-spacing: 0.06em; color: var(--fg-faint); margin-bottom: 0.25rem;
 }
-.m-durability-text {
-  font-size: 0.88rem; color: var(--fg-dim); margin: 0; line-height: 1.55;
+.r-meta-item span { font-size: 0.88rem; font-weight: 500; color: var(--fg); }
+
+.r-durability {
+  background: var(--chip-bg);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 3rem;
 }
+.r-durability-label {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
+  color: var(--accent); display: block; margin-bottom: 0.35rem;
+}
+.r-durability p { font-size: 0.92rem; color: var(--fg-dim); margin: 0; }
+
+.r-sec { margin-bottom: 3.4rem; }
+.r-sec-num {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--accent); margin-bottom: 0.35rem;
+}
+.r-sec h2 {
+  font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em;
+  margin: 0 0 1rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--rule-soft);
+  color: var(--fg);
+}
+.r-sec p { font-size: 0.98rem; line-height: 1.72; color: var(--fg-dim); margin: 0 0 1.1rem; }
+.r-list { margin: 0.8rem 0 1.4rem; padding-left: 1.3rem; color: var(--fg-dim); }
+.r-list li { margin-bottom: 0.75rem; font-size: 0.96rem; line-height: 1.65; }
+.r-list li strong { color: var(--fg); }
+
+/* Tables inside case studies */
+.r-table {
+  width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+  font-size: 0.88rem; border: 1px solid var(--rule);
+}
+.r-table th, .r-table td {
+  text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule-soft);
+}
+.r-table th {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.05em;
+  color: var(--accent); background: var(--chip-bg);
+}
+.r-table td { color: var(--fg-dim); }
+.r-table td strong { color: var(--fg); }
+
+/* Before / After Microcopy Blocks */
+.r-ba-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem; margin: 1.5rem 0;
+}
+.r-ba-box {
+  padding: 1.2rem 1.35rem; border-radius: 4px;
+  border: 1px solid var(--rule); background: var(--card-bg);
+}
+.r-ba-box.after { border-left: 3px solid var(--accent); }
+.r-ba-tag {
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+  display: block; margin-bottom: 0.5rem; color: var(--fg-faint);
+}
+.r-ba-box.after .r-ba-tag { color: var(--accent); }
+.r-ba-copy { font-size: 0.92rem; color: var(--fg); margin: 0 0 0.5rem; font-weight: 500; }
+.r-ba-note { font-size: 0.82rem; color: var(--fg-dim); margin: 0; }
+
+/* Screenshot & Artifact Frames */
+.r-artifacts {
+  display: grid; grid-template-columns: 1fr;
+  gap: 1.8rem; margin: 2rem 0;
+}
+.r-artifact {
+  background: var(--card-bg); border: 1px solid var(--rule);
+  border-radius: 4px; overflow: hidden;
+}
+.r-artifact-media {
+  background: var(--bg-2); border-bottom: 1px solid var(--rule-soft);
+  padding: 1.5rem; text-align: center;
+}
+.r-artifact-media img { width: 100%; height: auto; display: block; border-radius: 2px; }
+.r-artifact-placeholder {
+  padding: 1.5rem; font-family: var(--mono); font-size: 0.72rem;
+  color: var(--fg-faint); line-height: 1.6;
+}
+.r-artifact-placeholder code {
+  display: block; margin-top: 0.45rem; color: var(--accent);
+  word-break: break-all; font-size: 0.68rem;
+}
+.r-artifact-cap { padding: 1.1rem 1.35rem; }
+.r-artifact-cap strong { display: block; font-size: 0.9rem; color: var(--fg); margin-bottom: 0.25rem; }
+.r-artifact-cap span { font-size: 0.84rem; color: var(--fg-dim); }
+
+.r-quote-box {
+  background: var(--chip-bg); border-left: 3px solid var(--accent);
+  padding: 1.4rem 1.6rem; border-radius: 0 4px 4px 0; margin: 2.2rem 0;
+}
+.r-quote-box p { font-size: 1rem; font-style: italic; color: var(--fg); margin: 0; }
+.r-quote-box .cite {
+  display: block; font-family: var(--mono); font-size: 0.7rem;
+  font-style: normal; margin-top: 0.6rem; color: var(--fg-faint);
+}
+
+.r-footer-nav {
+  margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+}
+
+/* Legal Modal */
+.modal-scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  display: flex; justify-content: flex-end;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.modal-scrim.open { opacity: 1; pointer-events: auto; }
+.modal-drawer {
+  width: min(760px, 94vw); height: 100%;
+  background: var(--panel-bg); border-left: 1px solid var(--rule);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-head {
+  padding: 1.3rem 2rem; border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-body { overflow-y: auto; padding: 2.2rem; flex: 1; }
+.modal-body h3 { font-size: 1.6rem; margin: 0 0 1rem; }
+.modal-body h4 { font-family: var(--mono); font-size: 0.78rem; color: var(--state); margin: 1.8rem 0 0.7rem; }
+.modal-body p, .modal-body li { font-size: 0.92rem; color: var(--fg-dim); }
 
 /* Footer */
 footer.site-footer {
   border-top: 1px solid var(--rule-soft);
   padding: 3.2rem 0 4.2rem;
-  font-family: var(--sans); font-size: 0.78rem; color: var(--fg-faint);
+  font-family: var(--sans); font-size: 0.8rem; color: var(--fg-faint);
 }
-.footer-row {
-  display: flex; flex-wrap: wrap; justify-content: space-between;
-  align-items: center; gap: 1.4rem;
-}
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.4rem; }
 .footer-socials { display: flex; gap: 0.65rem; }
 .footer-socials a {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2rem; height: 2rem; border: 1px solid var(--rule-soft);
   border-radius: 3px; color: var(--fg-dim); text-decoration: none;
-  transition: color .2s ease, border-color .2s ease;
 }
 .footer-socials a:hover { color: var(--fg); border-color: var(--rule); }
 .footer-socials svg { width: 0.9rem; height: 0.9rem; fill: currentColor; }
-
 .footer-subrow {
   margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule-soft);
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
 }
 .btn-legal-link {
   appearance: none; background: transparent; border: 0; padding: 0; cursor: pointer;
-  color: var(--fg-faint); font-family: var(--sans); font-size: 0.72rem; text-decoration: underline;
-  text-underline-offset: 2px; transition: color .2s ease;
+  color: var(--fg-faint); font-family: var(--sans); font-size: 0.74rem; text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .btn-legal-link:hover { color: var(--accent); }
 
 @media (max-width: 768px) {
-  .hero { padding: 3.2rem 0 2rem; }
+  .hero { padding: 3rem 0 2rem; }
   .case-grid { grid-template-columns: 1fr; }
-  .modal-drawer { width: 100vw; }
-  .modal-body { padding: 1.6rem 1.4rem 3.2rem; }
 }
 </style>
 </head>
@@ -493,496 +489,494 @@ footer.site-footer {
 
 <a id="skip" href="#main-content">Skip to portfolio case studies</a>
 
-<!-- Header Navigation -->
-<header class="site-header">
-  <div class="wrap">
-    <div class="header-inner">
-      <a href="https://deiadora.com" class="brand-link" aria-label="DEIADORA homebase">
-        <span class="mark">DEIADORA</span>
-        <span class="sub">// ARCHIVE</span>
-      </a>
+<!-- =========================================================================
+     PORTFOLIO INDEX VIEW (10 CASE STUDIES)
+     ========================================================================= -->
+<div id="portfolio-index">
 
-      <div class="nav-actions">
-        <a href="https://deiadora.com" class="btn-nav">
-          <span aria-hidden="true">&larr;</span> <span>Homebase</span>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-inner">
+        <a href="https://deiadora.com" class="brand-link" aria-label="DEIADORA homebase">
+          <span class="mark">DEIADORA</span>
+          <span class="sub">// work archive</span>
         </a>
-        <button class="btn-nav" id="btn-theme" type="button" aria-pressed="false" aria-label="Toggle theme">
-          <span id="theme-label">Dark</span><span class="kbd" aria-hidden="true">T</span>
+
+        <div class="nav-actions">
+          <a href="https://deiadora.com" class="btn-nav">
+            <span aria-hidden="true">&larr;</span> <span>Homebase</span>
+          </a>
+          <button class="btn-nav" id="btn-theme" type="button" aria-pressed="false" aria-label="Toggle theme">
+            <span id="theme-label">Dark</span><span class="kbd" aria-hidden="true">T</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-tag">
+          <span class="dot"></span> <span>Selected enterprise and systems archive</span>
+        </div>
+        <h1>Designing software that honors human nervous systems and scales with operational clarity.</h1>
+        <p class="lead">
+          Thirteen years of ethnographic field research, an M.S. in Innovation and Entrepreneurship, and a track record of shaping high-stakes product architectures, AI transformation frameworks, and content design systems at Airbnb, Coursera, Navy Federal Credit Union, and more.
+        </p>
+
+        <div class="hero-meta-row">
+          <span>Practice: <b>Regenerative systems architecture</b></span>
+          <span>Focus: <b>Content design systems &middot; AI governance &middot; Information architecture</b></span>
+          <span>Operating: <b>Content design leader and strategic advisor</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Strip -->
+    <nav class="filter-strip" aria-label="Filter case studies by tier">
+      <div class="wrap">
+        <div class="filter-inner">
+          <div class="filter-tabs" role="tablist">
+            <button class="f-tab active" data-filter="all" role="tab" aria-selected="true">All work <span class="f-count">10</span></button>
+            <button class="f-tab" data-filter="tier-1" role="tab" aria-selected="false">Tier 1: Flagship systems <span class="f-count">3</span></button>
+            <button class="f-tab" data-filter="tier-2" role="tab" aria-selected="false">Tier 2: High-stakes UX <span class="f-count">3</span></button>
+            <button class="f-tab" data-filter="tier-3" role="tab" aria-selected="false">Tier 3: Advisory and architecture <span class="f-count">4</span></button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- TIER 1: Flagship systems and AI transformation -->
+    <section class="tier-section" id="tier-1" data-tier="tier-1">
+      <div class="wrap">
+        <div class="tier-header">
+          <div class="tier-num">Tier 01 // Systems and scale</div>
+          <h2>Flagship systems and AI transformation</h2>
+          <p>Large-scale operational infrastructures, AI-assisted content workflows, and global design system governance.</p>
+        </div>
+
+        <div class="case-grid">
+          <!-- 1. Airbnb AI & Content Ops -->
+          <article class="case-card" data-project="airbnb-ai-ops">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Airbnb</span>
+                <span class="case-year">Feb 2023 – Jul 2023</span>
+              </div>
+              <h3>AI and content ops: semantic infrastructure</h3>
+              <p class="case-summary">
+                Originated the CEO-approved executive proposal for Airbnb’s first AI-assisted Help Center content model—consolidating 7 style guides into semantic tokens in Contentful and establishing human-in-the-loop governance across 61 languages.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Semantic infrastructure</span>
+                <span class="case-tag">AI governance</span>
+                <span class="case-tag">61 languages</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="airbnb-ai-ops">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Luxe Incentives -->
+          <article class="case-card" data-project="luxe-incentives">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Luxe Incentives</span>
+                <span class="case-year">Dec 2023 – Jun 2024</span>
+              </div>
+              <h3>Business and AI transformation: executive alignment</h3>
+              <p class="case-summary">
+                Rebuilt operations for a six-person team, stood up a connected stack (HubSpot, Airtable, custom GPTs, Canva), and created branded InDesign proposals that won major accounts including Abbott, Rocket Money, and Celebrity Cruises.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Executive strategy</span>
+                <span class="case-tag">AI enablement</span>
+                <span class="case-tag">Proposal architecture</span>
+              </div>
+              <div class="card-quote">
+                &ldquo;Her leadership in design thinking workshops has been transformative for our business operations, sales, and marketing strategies.&rdquo;
+                <span class="card-quote-author">Jacque Busby &middot; Chief Incentive Strategist, Luxe Incentives</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="luxe-incentives">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Coursera Content Design Ops -->
+          <article class="case-card" data-project="coursera-design-ops">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Coursera</span>
+                <span class="case-year">Nov 2020 – Nov 2022</span>
+              </div>
+              <h3>Content design operations: enterprise design system infrastructure</h3>
+              <p class="case-summary">
+                Stood up the content design function from zero, audited every UI component over two years, benchmarked five enterprise systems (Google, Apple, Microsoft, Atlassian, Intuit), and embedded Coursera’s official guidelines into Figma, Storybook, and Confluence.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Design systems</span>
+                <span class="case-tag">Storybook and Confluence</span>
+                <span class="case-tag">Component audit</span>
+                <span class="case-tag">Competitive benchmark</span>
+              </div>
+              <div class="card-quote">
+                &ldquo;She wrote the Content Design Guidelines that all Designers at Coursera use today. Her guidelines enable THEM to write consistently.&rdquo;
+                <span class="card-quote-author">Geoff Schuller &middot; Former Coursera Design System Lead</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="coursera-design-ops">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIER 2: High-stakes UX and product flows -->
+    <section class="tier-section" id="tier-2" data-tier="tier-2">
+      <div class="wrap">
+        <div class="tier-header">
+          <div class="tier-num">Tier 02 // Product mechanics</div>
+          <h2>High-stakes UX and product flows</h2>
+          <p>High-friction regulatory funnels, autonomic user trust, academic integrity, and self-serve resolution.</p>
+        </div>
+
+        <div class="case-grid">
+          <!-- 4. Coursera Academic Integrity -->
+          <article class="case-card" data-project="coursera-academic-integrity">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Coursera</span>
+                <span class="case-year">2022</span>
+              </div>
+              <h3>Academic integrity and trust systems</h3>
+              <p class="case-summary">
+                Re-engineered adversarial anti-cheating flags into calm, educative honor-code pauses—de-escalating learner anxiety, safeguarding completion rates, and maintaining accredited university partner standards.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Trust and safety</span>
+                <span class="case-tag">De-escalation UX</span>
+                <span class="case-tag">Behavioral UX</span>
+              </div>
+              <div class="card-quote">
+                &ldquo;Deiadora is meticulous and thoughtful in her designs and was a wonderful partner and sounding board to have as a frontend engineer. She helped us find clarity and consistency in a complex product space.&rdquo;
+                <span class="card-quote-author">Joyce Lee &middot; Software Engineer, Netflix (Coursera cross-product partner)</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="coursera-academic-integrity">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Airbnb Self-Serve Enablement -->
+          <article class="case-card" data-project="airbnb-self-serve">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Airbnb</span>
+                <span class="case-year">Feb 2023 – Jul 2023</span>
+              </div>
+              <h3>Content design for self-serve enablement</h3>
+              <p class="case-summary">
+                Led an eight-week structured content experiment that became Airbnb’s first self-serve refund resolution experience—rewriting 400+ taxonomy labels across 61 locales and deflecting an estimated $3M+ in annualized support overhead.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Self-serve resolution</span>
+                <span class="case-tag">61 locales taxonomy</span>
+                <span class="case-tag">Financial transparency</span>
+                <span class="case-tag">Federated ML search</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="airbnb-self-serve">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Coursera Degree Application Form & Admissions Architecture -->
+          <article class="case-card" data-project="coursera-degree-application">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Coursera</span>
+                <span class="case-year">2021 – 2022</span>
+              </div>
+              <h3>Global degree architecture: multi-tenant admissions</h3>
+              <p class="case-summary">
+                Partnered with Product Designer Rahul Kothari to audit international university admissions and build a canonical multi-page application framework, alongside redesigning 6 of 8 universal degree marketing templates.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Multi-tenant architecture</span>
+                <span class="case-tag">International admissions</span>
+                <span class="case-tag">Modular templates</span>
+              </div>
+              <div class="card-quote">
+                &ldquo;Deiadora has a deep understanding of UX principles and the content she writes feels one with the UI. She is very intentional with the user emotion that needs to be evoked and sets the voice and tone accordingly.&rdquo;
+                <span class="card-quote-author">Rahul Kothari &middot; Technical Product Designer, ServiceNow (Former Coursera Product Designer)</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="coursera-degree-application">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIER 3: Advisory, mergers and architecture -->
+    <section class="tier-section" id="tier-3" data-tier="tier-3">
+      <div class="wrap">
+        <div class="tier-header">
+          <div class="tier-num">Tier 03 // Advisory and architecture</div>
+          <h2>Advisory, mergers and architecture</h2>
+          <p>Institutional site consolidations, technical UX documentation, and digital advisory.</p>
+        </div>
+
+        <div class="case-grid">
+          <!-- 7. Coursera Technical UX Writing & Transparent Loading States -->
+          <article class="case-card" data-project="coursera-technical-ux">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Coursera</span>
+                <span class="case-year">2020 – 2022</span>
+              </div>
+              <h3>Technical UX writing: transparent loading states and Coursera Labs</h3>
+              <p class="case-summary">
+                Replaced ambiguous cloud workspace provisioning spinners with staged progress timelines (45s, 90s, 120s) and time-released microcopy—lifting learner satisfaction from 67% to 72% in 8 weeks and establishing platform-wide loading standards.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Coursera Labs</span>
+                <span class="case-tag">Transparent loading states</span>
+                <span class="case-tag">Cloud workspaces</span>
+              </div>
+              <div class="card-quote">
+                &ldquo;Deiadora is one of those people that goes far and beyond her specific role to support a thriving team culture. She initiated many discussions on emotional intelligence at work and improving collaboration.&rdquo;
+                <span class="card-quote-author">Emil Tabakov &middot; Product, icanpreneur (Former Coursera Labs PM)</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="coursera-technical-ux">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 8. CSU Shiley Haynes Institute -->
+          <article class="case-card" data-project="csushipc-merger">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">CSU Shiley Haynes Institute</span>
+                <span class="case-year">Mar 2020 – Aug 2020</span>
+              </div>
+              <h3>Healthcare systems: e-commerce site merger and knowledge architecture</h3>
+              <p class="case-summary">
+                Consolidated 2 disparate healthcare storefronts into a unified platform for 130+ courses, established 11 content models, vetted agency RFPs under CSU budget constraints, and trimmed ~$4K/month in ad waste.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Information architecture</span>
+                <span class="case-tag">11 content models</span>
+                <span class="case-tag">Healthcare e-commerce</span>
+                <span class="case-tag">Agency RFP vetting</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="csushipc-merger">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 9. Welk Resorts Enterprise Migration -->
+          <article class="case-card" data-project="welk-resorts">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Welk Resorts</span>
+                <span class="case-year">Dec 2019 – Jan 2020</span>
+              </div>
+              <h3>Hospitality systems: enterprise content migration and multi-vendor governance</h3>
+              <p class="case-summary">
+                Organized, edited, and migrated 80+ pages and 1,500+ assets into Drupal 8 in 8 weeks across 2 dev partners, resolved 100+ QA bugs, and supported a launch that yielded $135M in Q1 2020 bookings.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">Drupal 8 migration</span>
+                <span class="case-tag">1,500+ asset DAM</span>
+                <span class="case-tag">Multi-vendor QA</span>
+                <span class="case-tag">$135M bookings launch</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="welk-resorts">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 10. Tiffiney Graham -->
+          <article class="case-card" data-project="tiffiney-graham">
+            <div class="case-top">
+              <div class="case-badge-row">
+                <span class="case-client">Tiffiney Graham</span>
+                <span class="case-year">Jan 2024 – Mar 2025</span>
+              </div>
+              <h3>Real estate systems: digital and AI operational transformation</h3>
+              <p class="case-summary">
+                Engineered end-to-end sales funnels, Lofty CRM/AI integrations, and brand playbooks that propelled the client to #1 real estate agent in Columbus (RealTrends 2024) and Top 5 in Georgia.
+              </p>
+              <div class="case-tags">
+                <span class="case-tag">AI funnel enablement</span>
+                <span class="case-tag">#1 RealTrends proof</span>
+                <span class="case-tag">CRM and CMS automation</span>
+              </div>
+              <div class="card-quote">
+                &ldquo;Working with D was amazing and stress free. She organized thoroughly, kept us on track, and stuck with the project through the end. One of my best business experiences in 20 years.&rdquo;
+                <span class="card-quote-author">Tiffiney Graham &middot; Realtor, Keller Williams</span>
+              </div>
+            </div>
+            <div class="case-actions">
+              <button class="case-trigger" type="button" data-case="tiffiney-graham">
+                <span>Read case study</span> <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Constellation -->
+    <section class="testimonials-section">
+      <div class="wrap">
+        <div class="testi-header">
+          <div class="tier-num">Peer review and executive endorsements</div>
+          <h2>What leadership and engineering colleagues say</h2>
+        </div>
+
+        <div class="testi-grid">
+          <div class="testi-card">
+            <p class="testi-text">&ldquo;Few people are more passionate about advocating for Content Design as Deiadora is. She has a customer-obsessed focus that drives her to always put the user first and advocate for systemic clarity.&rdquo;</p>
+            <div class="testi-author">
+              <span class="testi-name">Kyle LeBlanc</span>
+              <span class="testi-role">VP of Design, Teradata (Former Manager, Coursera)</span>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <p class="testi-text">&ldquo;Deiadora is an immensely talented content designer whose attention to detail is truly remarkable. She clearly has a passion for her craft and is an incredible and brave leader.&rdquo;</p>
+            <div class="testi-author">
+              <span class="testi-name">Clint Tham</span>
+              <span class="testi-role">Information Architect</span>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <p class="testi-text">&ldquo;Deiadora can boost your product's voice, establish principles for user-centered writing, and guide your design team to set up process and operations, follow best practices, and understand styles.&rdquo;</p>
+            <div class="testi-author">
+              <span class="testi-name">Bobbie Wood</span>
+              <span class="testi-role">Founder, UX Content Collective</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div>
+          <strong>DEIADORA</strong> &mdash; Regenerative systems architecture.<br>
+          Sole practitioner. Thirteen years of ethnographic observation &middot; M.S. Innovation and Entrepreneurship.
+        </div>
+        <div class="footer-socials">
+          <a href="https://linkedin.com/in/deiadora" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/></svg>
+          </a>
+          <a href="https://instagram.com/deiadora_" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-subrow">
+        <div>&copy; <span id="cr-year">2026</span> Deiadora Blanche. All rights reserved.</div>
+        <div>
+          <button type="button" class="btn-legal-link" id="legal-open-btn">Sovereign terms and privacy policy</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /#portfolio-index -->
+
+<!-- =========================================================================
+     FULL-PAGE CASE STUDY READER VIEW (Triggered by "Read case study")
+     ========================================================================= -->
+<div class="case-reader-view" id="case-reader" role="region" aria-label="Full case study reader">
+  <div class="reader-topbar">
+    <div class="wrap-reader">
+      <div class="reader-topbar-inner">
+        <button class="btn-nav" type="button" id="reader-back-btn">
+          <span aria-hidden="true">&larr;</span> <span>All 10 case studies</span>
         </button>
+        <div class="reader-nav-group">
+          <button class="btn-nav" type="button" id="reader-prev-btn">&larr; Previous</button>
+          <button class="btn-nav" type="button" id="reader-next-btn">Next &rarr;</button>
+          <button class="btn-nav" id="reader-theme-btn" type="button">Dark</button>
+        </div>
       </div>
     </div>
   </div>
-</header>
 
-<!-- Main Portfolio View -->
-<main id="main-content">
-
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-tag">
-        <span class="dot"></span> <span>Selected Enterprise &amp; Systems Archive</span>
-      </div>
-      <h1>Designing software that honors human nervous systems and scales with operational clarity.</h1>
-      <p class="lead">
-        Thirteen years of ethnographic field research, an M.S. in Innovation &amp; Entrepreneurship, and a track record of shaping high-stakes product architectures, AI transformation frameworks, and content design systems at Airbnb, Coursera, and more.
-      </p>
-
-      <div class="hero-meta-row">
-        <span>PRACTICE: <b>Regenerative Systems Architecture</b></span>
-        <span>FOCUS: <b>AI Ops · Semantic Infrastructure · Non-Depleting Loops</b></span>
-        <span>OPERATING: <b>Sole Practitioner &amp; Strategic Advisory</b></span>
-      </div>
+  <article class="reader-article">
+    <div class="wrap-reader" id="reader-content">
+      <!-- Full end-to-end case study rendered dynamically here -->
     </div>
-  </section>
-
-  <!-- Filter & Navigation Strip -->
-  <nav class="filter-strip" aria-label="Filter case studies by tier">
-    <div class="wrap">
-      <div class="filter-inner">
-        <div class="filter-tabs" role="tablist">
-          <button class="f-tab active" data-filter="all" role="tab" aria-selected="true">All Work <span class="f-count">10</span></button>
-          <button class="f-tab" data-filter="tier-1" role="tab" aria-selected="false">Tier 1: Flagship Systems <span class="f-count">3</span></button>
-          <button class="f-tab" data-filter="tier-2" role="tab" aria-selected="false">Tier 2: High-Stakes UX <span class="f-count">3</span></button>
-          <button class="f-tab" data-filter="tier-3" role="tab" aria-selected="false">Tier 3: Advisory &amp; Architecture <span class="f-count">4</span></button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- TIER 1: Flagship Systems & AI Transformation -->
-  <section class="tier-section" id="tier-1" data-tier="tier-1">
-    <div class="wrap">
-      <div class="tier-header">
-        <div class="tier-num">Tier 01 // Systems &amp; Scale</div>
-        <h2>Flagship Systems &amp; AI Transformation</h2>
-        <p>Large-scale operational infrastructures, AI-assisted content workflows, and global design system governance.</p>
-      </div>
-
-      <div class="case-grid">
-        <!-- 1. Airbnb AI & Content Ops -->
-        <article class="case-card" data-project="airbnb-ai-ops">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Airbnb</span>
-              <span class="case-year">2023–2024</span>
-            </div>
-            <h3>AI and Content Ops: Semantic Infrastructure</h3>
-            <p class="case-summary">
-              Architecting enterprise AI readiness across global help and support surfaces, replacing reactive fire drills with structured semantic infrastructure, durable governance, and human-in-the-loop oversight.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Semantic Infrastructure</span>
-              <span class="case-tag">AI Governance</span>
-              <span class="case-tag">Global Scale</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="airbnb-ai-ops">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- 2. Luxe Incentives -->
-        <article class="case-card" data-project="luxe-incentives">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Luxe Incentives</span>
-              <span class="case-year">2023–2024</span>
-            </div>
-            <h3>Business &amp; AI Transformation: Executive Alignment</h3>
-            <p class="case-summary">
-              Leading executive alignment intensives and engineering an operational AI roadmap that streamlined proposal architecture while protecting high-touch client relationships.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Executive Strategy</span>
-              <span class="case-tag">AI Enablement</span>
-              <span class="case-tag">Somatic Alignment</span>
-            </div>
-            <div class="card-quote">
-              &ldquo;Her leadership in design thinking workshops has been transformative for our business operations, sales, and marketing strategies.&rdquo;
-              <span class="card-quote-author">Jacque Busby &middot; Chief Incentive Strategist, Luxe Incentives</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="luxe-incentives">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- 3. Coursera Content Design Ops -->
-        <article class="case-card" data-project="coursera-design-ops">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Coursera</span>
-              <span class="case-year">2021–2022</span>
-            </div>
-            <h3>Content Design Operations: Enterprise Design System Infrastructure</h3>
-            <p class="case-summary">
-              2-year platform-wide component audit and competitive benchmark (Google, Apple, Microsoft, Atlassian, Intuit) codifying Coursera's official design system guidelines across Storybook and Confluence for 100+ designers and engineers.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Design Systems</span>
-              <span class="case-tag">Storybook &amp; Confluence</span>
-              <span class="case-tag">Component Audit</span>
-              <span class="case-tag">Competitive Benchmark</span>
-            </div>
-            <div class="card-quote">
-              &ldquo;She wrote the Content Design Guidelines that all Designers at Coursera use today. Her guidelines enable THEM to write consistently.&rdquo;
-              <span class="card-quote-author">Geoff Schuller &middot; Former Coursera Design System Lead</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="coursera-design-ops">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- TIER 2: High-Stakes UX & Product Flows -->
-  <section class="tier-section" id="tier-2" data-tier="tier-2">
-    <div class="wrap">
-      <div class="tier-header">
-        <div class="tier-num">Tier 02 // Product Mechanics</div>
-        <h2>High-Stakes UX &amp; Product Flows</h2>
-        <p>High-friction regulatory funnels, autonomic user trust, academic integrity, and sovereign self-resolution.</p>
-      </div>
-
-      <div class="case-grid">
-        <!-- 4. Coursera Academic Integrity -->
-        <article class="case-card" data-project="coursera-academic-integrity">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Coursera</span>
-              <span class="case-year">2022</span>
-            </div>
-            <h3>Academic Integrity &amp; Trust Systems</h3>
-            <p class="case-summary">
-              Re-engineered adversarial anti-cheating flags into calm, educative pause architectures—de-escalating learner anxiety, safeguarding completion rates, and maintaining accredited partner standards.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Trust &amp; Safety</span>
-              <span class="case-tag">Autonomic De-escalation</span>
-              <span class="case-tag">Behavioral UX</span>
-            </div>
-            <div class="card-quote">
-              &ldquo;Deiadora is meticulous and thoughtful in her designs and was a wonderful partner and sounding board to have as a frontend engineer. She helped us find clarity and consistency in a complex product space.&rdquo;
-              <span class="card-quote-author">Joyce Lee &middot; Software Engineer, Netflix (Coursera Cross-Product Partner)</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="coursera-academic-integrity">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- 5. Airbnb Self-Serve Enablement -->
-        <article class="case-card" data-project="airbnb-self-serve">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Airbnb</span>
-              <span class="case-year">2023</span>
-            </div>
-            <h3>Content Design for Self-Serve Enablement: Sovereign Choice Architecture</h3>
-            <p class="case-summary">
-              Rewrote 400+ taxonomy labels across 61 locales and re-architected cancellation and alteration funnels into transparent, non-judgmental choice architectures—deflecting millions in support overhead through uncompromised financial visibility.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Sovereign Choice Architecture</span>
-              <span class="case-tag">61 Locales Taxonomy</span>
-              <span class="case-tag">Financial Transparency</span>
-              <span class="case-tag">Federated ML Search</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="airbnb-self-serve">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- 6. Coursera Degree Application Form & Admissions Architecture -->
-        <article class="case-card" data-project="coursera-degree-application">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Coursera</span>
-              <span class="case-year">2021–2022</span>
-            </div>
-            <h3>Global Degree Architecture: Multi-Tenant Admissions</h3>
-            <p class="case-summary">
-              Architected a canonical multi-page application framework balancing sovereign international university protocols with platform completion rates, coinciding with a live degrees marketing redesign that unified pre-application discovery.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Multi-Tenant Architecture</span>
-              <span class="case-tag">International Admissions</span>
-              <span class="case-tag">Modular Templates</span>
-              <span class="case-tag">Conversion Dignity</span>
-            </div>
-            <div class="card-quote">
-              &ldquo;Deiadora has a deep understanding of UX principles and the content she writes feels one with the UI. She is very intentional with the user emotion that needs to be evoked and sets the voice and tone accordingly.&rdquo;
-              <span class="card-quote-author">Rahul Kothari &middot; Technical Product Designer, ServiceNow (Former Coursera Product Designer)</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="coursera-degree-application">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- TIER 3: Advisory, Mergers & Architecture -->
-  <section class="tier-section" id="tier-3" data-tier="tier-3">
-    <div class="wrap">
-      <div class="tier-header">
-        <div class="tier-num">Tier 03 // Advisory &amp; Architecture</div>
-        <h2>Advisory, Mergers &amp; Architecture</h2>
-        <p>Institutional site consolidations, technical UX documentation, and digital advisory for sovereign businesses.</p>
-      </div>
-
-      <div class="case-grid">
-        <!-- 7. Coursera Technical UX Writing & Transparent Loading States -->
-        <article class="case-card" data-project="coursera-technical-ux">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Coursera</span>
-              <span class="case-year">2020–2022</span>
-            </div>
-            <h3>Technical UX Writing: Transparent Loading States &amp; Coursera Labs</h3>
-            <p class="case-summary">
-              Replaced ambiguous cloud workspace provisioning spinners with staged progress timelines (45s, 90s, 120s) and time-released microcopy—lifting learner satisfaction from 67% to 72% and establishing platform-wide loading standards.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Coursera Labs</span>
-              <span class="case-tag">Transparent Loading States</span>
-              <span class="case-tag">Cloud Workspaces</span>
-              <span class="case-tag">Guided Projects</span>
-            </div>
-            <div class="card-quote">
-              &ldquo;Deiadora is one of those people that goes far and beyond her specific role to support a thriving team culture. She initiated many discussions on emotional intelligence at work and improving collaboration.&rdquo;
-              <span class="card-quote-author">Emil Tabakov &middot; Product, icanpreneur (Former Coursera Labs PM)</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="coursera-technical-ux">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- 8. CSU Shiley Haynes Institute -->
-        <article class="case-card" data-project="csushipc-merger">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">CSU Shiley Haynes Institute</span>
-              <span class="case-year">2020</span>
-            </div>
-            <h3>Healthcare Systems: E-Commerce Site Merger &amp; Knowledge Architecture</h3>
-            <p class="case-summary">
-              Consolidated 2 disparate healthcare storefronts into a unified platform for 130+ courses, established 11 content models, vetted agency RFPs under CSU budget constraints, and trimmed ~$4K/month in ad waste.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Information Architecture</span>
-              <span class="case-tag">11 Content Models</span>
-              <span class="case-tag">Healthcare E-Commerce</span>
-              <span class="case-tag">Agency RFP Vetting</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="csushipc-merger">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- 9. Welk Resorts Enterprise Migration -->
-        <article class="case-card" data-project="welk-resorts">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Welk Resorts</span>
-              <span class="case-year">2019–2020</span>
-            </div>
-            <h3>Hospitality Systems: Enterprise Content Migration &amp; Multi-Vendor Governance</h3>
-            <p class="case-summary">
-              Organized, edited, and migrated 80+ pages and 1,500+ assets into Drupal 8 in 8 weeks across 2 dev partners, resolved 100+ QA bugs, and supported a launch that yielded $135M in Q1 2020 bookings.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">Drupal 8 Migration</span>
-              <span class="case-tag">1,500+ Asset DAM</span>
-              <span class="case-tag">Multi-Vendor QA</span>
-              <span class="case-tag">$135M Bookings Launch</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="welk-resorts">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- 10. Tiffiney Graham -->
-        <article class="case-card" data-project="tiffiney-graham">
-          <div class="case-top">
-            <div class="case-badge-row">
-              <span class="case-client">Tiffiney Graham</span>
-              <span class="case-year">2023</span>
-            </div>
-            <h3>Real Estate Systems: Digital &amp; AI Operational Transformation</h3>
-            <p class="case-summary">
-              Engineered end-to-end sales funnels, CRM/AI integrations, and brand playbooks that propelled client to #1 real estate agent in Columbus (RealTrends 2024) and top 5 in Georgia.
-            </p>
-            <div class="case-tags">
-              <span class="case-tag">AI Funnel Enablement</span>
-              <span class="case-tag">#1 RealTrends Market Proof</span>
-              <span class="case-tag">CRM / CMS Automation</span>
-              <span class="case-tag">Operational Autonomy</span>
-            </div>
-            <div class="card-quote">
-              &ldquo;Working with D was amazing and stress free. She organized thoroughly, kept us on track, and stuck with the project through the end. One of my best business experiences in 20 years.&rdquo;
-              <span class="card-quote-author">Tiffiney Graham &middot; Realtor, Keller Williams</span>
-            </div>
-          </div>
-          <div class="case-actions">
-            <button class="case-trigger" type="button" data-case="tiffiney-graham">
-              <span>Read Case Study</span> <span class="arrow">&rarr;</span>
-            </button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonial Constellation -->
-  <section class="testimonials-section">
-    <div class="wrap">
-      <div class="testi-header">
-        <div class="tier-num">Peer Review &amp; Executive Endorsements</div>
-        <h2>What Leadership &amp; Engineering Colleagues Say</h2>
-      </div>
-
-      <div class="testi-grid">
-        <div class="testi-card">
-          <p class="testi-text">&ldquo;Few people are more passionate about advocating for Content Design as Deiadora is. She has a customer-obsessed focus that drives her to always put the user first and advocate for systemic clarity.&rdquo;</p>
-          <div class="testi-author">
-            <span class="testi-name">Kyle LeBlanc</span>
-            <span class="testi-role">VP of Design, Teradata (Former Manager, Coursera)</span>
-          </div>
-        </div>
-
-        <div class="testi-card">
-          <p class="testi-text">&ldquo;Deiadora is an immensely talented content designer whose attention to detail is truly remarkable. She clearly has a passion for her craft and is an incredible and brave leader.&rdquo;</p>
-          <div class="testi-author">
-            <span class="testi-name">Clint Tham</span>
-            <span class="testi-role">Information Architect</span>
-          </div>
-        </div>
-
-        <div class="testi-card">
-          <p class="testi-text">&ldquo;Deiadora can boost your product's voice, establish principles for user-centered writing, and guide your design team to set up process and operations, follow best practices, and understand styles.&rdquo;</p>
-          <div class="testi-author">
-            <span class="testi-name">Bobbie Wood</span>
-            <span class="testi-role">Founder, UX Content Collective</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- Reusable Case Study Drawer / Reader Modal -->
-<div class="modal-scrim" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-  <div class="modal-drawer">
-    <div class="modal-head">
-      <span class="case-client" id="modal-client">CLIENT NAME</span>
-      <button class="modal-close" type="button" id="modal-close-btn">Close &nbsp;Esc</button>
-    </div>
-    <div class="modal-body" id="modal-content">
-      <!-- Injected dynamically via JS -->
-    </div>
-  </div>
+  </article>
 </div>
 
 <!-- Sovereign Terms & Privacy Modal -->
 <div class="modal-scrim" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" tabindex="-1">
   <div class="modal-drawer">
     <div class="modal-head">
-      <span class="case-client">SOVEREIGN TERMS &amp; PRIVACY</span>
-      <button class="modal-close" type="button" id="legal-close-btn">Close &nbsp;Esc</button>
+      <span class="case-client">Sovereign terms and privacy</span>
+      <button class="btn-nav" type="button" id="legal-close-btn">Close &nbsp;Esc</button>
     </div>
     <div class="modal-body">
-      <h3 class="m-title" id="legal-modal-title">Legal Architecture &amp; Sovereign Terms</h3>
-      <div class="m-meta-bar">
-        <span>Entity: <b>Deiadora Blanche</b></span>
-        <span>Standard: <b>Default-Zero Telemetry</b></span>
-        <span>Jurisdiction: <b>California, USA</b></span>
-      </div>
-
-      <div class="m-sec">
-        <h4>Part 1: Terms of Use &amp; Intellectual Property Custody</h4>
-        <p>All case study narratives, architecture frameworks, client metrics, systems diagrams, and code published on <code>deiadora.com</code> and its subdomains are the proprietary custodial work product of Deiadora Blanche.</p>
-        <p><strong>Strict Prohibition on Scraping &amp; AI Training:</strong> No portion of this portfolio may be scraped, crawled, vectorized, or ingested as training data for machine learning systems or LLMs without a signed, negotiated commercial license. Technical reservations under EU Directive 2019/790 and machine-readable anti-scraping tags (<code>noai</code>, <code>noimageai</code>) are fully active.</p>
-        <p><strong>Permitted Evaluation:</strong> You are granted a revocable license to read these case studies solely for hiring evaluation, peer review, or professional assessment. Creating derivative frameworks or redistributing these analyses under another agency or consultancy name is strictly prohibited.</p>
-      </div>
-
-      <div class="m-sec">
-        <h4>Part 2: Privacy Policy (Default-Zero Telemetry)</h4>
-        <p>This site operates on a default-zero telemetry architecture:</p>
-        <ul>
-          <li><strong>No Third-Party Analytics:</strong> We deploy zero Google Analytics, Meta Pixels, heatmaps, or session replay scripts.</li>
-          <li><strong>No Marketing Cookies:</strong> We set no cross-site advertising or retargeting cookies.</li>
-          <li><strong>Local Browser Storage Only:</strong> Theme preferences stay entirely on your device and are never sent to external servers.</li>
-          <li><strong>Direct Inquiries:</strong> Communications sent via email are held in secure inboxes and never sold or traded to data brokers. Full rights to data access, portability, and erasure under CCPA and GDPR are respected.</li>
-        </ul>
-      </div>
-
-      <div class="m-sec">
-        <h4>Part 3: Inquiries &amp; Notice</h4>
-        <p>Direct all legal inquiries and rights requests to <code>herself@deiadora.com</code>.</p>
-      </div>
+      <h3 id="legal-modal-title">Legal architecture and sovereign terms</h3>
+      <h4>Part 1: Terms of use and intellectual property custody</h4>
+      <p>All case study narratives, architecture frameworks, client metrics, systems diagrams, and code published on <code>deiadora.com</code> and its subdomains are the proprietary custodial work product of Deiadora Blanche.</p>
+      <p><strong>Strict prohibition on scraping and AI training:</strong> No portion of this portfolio may be scraped, crawled, vectorized, or ingested as training data for machine learning systems or LLMs without a signed, negotiated commercial license. Technical reservations under EU Directive 2019/790 and machine-readable anti-scraping tags (<code>noai</code>, <code>noimageai</code>) are active.</p>
+      <h4>Part 2: Privacy policy (default-zero telemetry)</h4>
+      <ul>
+        <li><strong>No third-party analytics:</strong> Zero Google Analytics, Meta Pixels, heatmaps, or session replay scripts.</li>
+        <li><strong>No marketing cookies:</strong> No cross-site advertising or retargeting cookies.</li>
+        <li><strong>Local browser storage only:</strong> Theme preferences remain on your device.</li>
+      </ul>
+      <h4>Part 3: Inquiries</h4>
+      <p>Direct all legal inquiries and rights requests to <code>herself@deiadora.com</code>.</p>
     </div>
   </div>
 </div>
 
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-row">
-      <div>
-        <strong>DEIADORA</strong> &mdash; Regenerative Systems Architecture.<br>
-        Sole practitioner. Thirteen years of ethnographic observation &middot; M.S. Innovation &amp; Entrepreneurship.
-      </div>
-      <div class="footer-socials">
-        <a href="https://linkedin.com/in/deiadora" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/></svg>
-        </a>
-        <a href="https://instagram.com/deiadora_" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="footer-subrow">
-      <div>&copy; <span id="cr-year">2026</span> Deiadora Blanche. All rights reserved.</div>
-      <div>
-        <button type="button" class="btn-legal-link" id="legal-open-btn">Sovereign Terms &amp; Privacy Policy</button>
-      </div>
-    </div>
-  </div>
-</footer>
-
 <script>
 "use strict";
 
-/* Theme Switcher Engine */
+/* Theme Switcher */
 const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
 let themeName = 'dark';
 let themeManual = false;
@@ -990,7 +984,9 @@ let themeManual = false;
 function applyTheme(name) {
   themeName = (name === 'light') ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', themeName);
-  document.getElementById('theme-label').textContent = (themeName === 'dark' ? 'Dark' : 'Light');
+  const label = (themeName === 'dark' ? 'Dark' : 'Light');
+  document.getElementById('theme-label').textContent = label;
+  document.getElementById('reader-theme-btn').textContent = label;
   document.getElementById('btn-theme').setAttribute('aria-pressed', themeName === 'light' ? 'true' : 'false');
 }
 
@@ -998,7 +994,10 @@ document.getElementById('btn-theme').addEventListener('click', () => {
   themeManual = true;
   applyTheme(themeName === 'dark' ? 'light' : 'dark');
 });
-
+document.getElementById('reader-theme-btn').addEventListener('click', () => {
+  themeManual = true;
+  applyTheme(themeName === 'dark' ? 'light' : 'dark');
+});
 if (mqDark.addEventListener) {
   mqDark.addEventListener('change', e => {
     if (!themeManual) applyTheme(e.matches ? 'dark' : 'light');
@@ -1006,20 +1005,7 @@ if (mqDark.addEventListener) {
 }
 applyTheme(mqDark.matches ? 'dark' : 'light');
 
-/* Keyboard Shortcuts */
-window.addEventListener('keydown', e => {
-  if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
-  if (e.key === 't' || e.key === 'T') {
-    themeManual = true;
-    applyTheme(themeName === 'dark' ? 'light' : 'dark');
-  }
-  if (e.key === 'Escape') {
-    closeModal();
-    closeLegalModal();
-  }
-});
-
-/* Tier Filtering Engine */
+/* Tier Filtering */
 const filterTabs = document.querySelectorAll('.f-tab');
 const tierSections = document.querySelectorAll('.tier-section');
 
@@ -1034,155 +1020,347 @@ filterTabs.forEach(tab => {
 
     const filter = tab.getAttribute('data-filter');
     tierSections.forEach(section => {
-      if (filter === 'all' || section.getAttribute('data-tier') === filter) {
-        section.style.display = 'block';
-      } else {
-        section.style.display = 'none';
-      }
+      section.style.display = (filter === 'all' || section.getAttribute('data-tier') === filter) ? 'block' : 'none';
     });
   });
 });
 
-/* Case Study Content Repository & Modal Engine */
+/* ===========================================================================
+   FULL END-TO-END CASE STUDY REPOSITORY (ALL 10 PROJECTS — SENTENCE CASE)
+   =========================================================================== */
+const CASE_ORDER = [
+  "airbnb-ai-ops",
+  "luxe-incentives",
+  "coursera-design-ops",
+  "coursera-academic-integrity",
+  "airbnb-self-serve",
+  "coursera-degree-application",
+  "coursera-technical-ux",
+  "csushipc-merger",
+  "welk-resorts",
+  "tiffiney-graham"
+];
+
 const CASE_DATA = {
   "airbnb-ai-ops": {
     client: "Airbnb",
-    title: "AI and Content Ops: Engineering Durable Semantic Infrastructure",
-    role: "Senior Content Designer & Systems Operations Lead",
-    timeline: "2023–2024",
-    impact: "Enterprise AI readiness, durable Smart Solutions workflows, and operational clarity across cross-functional workstreams",
-    durability: "Playbooks, briefing templates, and governance frameworks remained in active daily use across conversational AI and Smart Solutions workstreams post-engagement.",
-    challenge: "Rapid AI adoption across Airbnb’s Help Center and support surfaces was accelerating without a centralized semantic foundation. Content designers were trapped in reactive triage, outdated documentation created cross-functional bottlenecks, and uncurated content threatened downstream model fidelity.",
-    strategy: "Architected an end-to-end operational model and semantic foundation for enterprise AI integration. Consolidated linguistic standards into training-ready data structures for customer-facing language models, mapped role-agnostic handshakes between writers and engineers, and restructured core content briefing workflows to guarantee human-governed oversight.",
-    takeaway: "AI does not create operational coherence—it magnifies whatever baseline exists. By treating linguistic standards as core infrastructure, we eliminated cognitive burnout for the team and built non-depleting systems that continued to scale seamlessly after handoff.",
+    title: "AI and content ops: engineering durable semantic infrastructure",
+    subtitle: "Originating the CEO-approved executive proposal for Airbnb’s first AI-assisted Help Center content model—consolidating 7 style guides into semantic tokens in Contentful and establishing human-in-the-loop governance across 61 languages.",
+    role: "Senior content designer and AI ops lead",
+    timeline: "Feb 2023 – Jul 2023",
+    scope: "61 languages · Help Center, Smart Solutions, and Ambassador tooling",
+    impact: "CEO-approved AI content architecture in active production through 2026",
+    durability: "Playbooks, briefing templates, evaluation rubrics, and Contentful semantic tokens remained in active daily production across conversational AI and Smart Solutions workstreams.",
+    context: "As Airbnb accelerated AI-assisted support and automated resolution across its global Help Center, content teams were caught between rapid machine-learning product launches and legacy editorial workflows designed for static help articles. Seven separate departmental style guides governed different surfaces, creating conflicting policy terminology across 61 locales.",
+    challenge: "Without a centralized semantic foundation, automated search and conversational models risked surfacing contradictory refund, cancellation, and safety rules. Content designers were trapped in reactive ticket triage, outdated documentation created cross-functional bottlenecks, and uncurated terminology threatened model accuracy and user trust.",
+    thinking: "AI does not create operational coherence—it amplifies whatever baseline exists in the underlying content model. Instead of treating content design as post-hoc copyediting on AI outputs, I framed linguistic governance as core product infrastructure: standardizing canonical definitions first, structuring metadata for retrieval, and embedding human review gates before model deployment.",
+    deliverables: [
+      "<strong>CEO-approved AI Help Center proposal:</strong> Authored the executive strategy for Airbnb’s first AI-assisted Help Center content model—escalated to and approved by the CEO—and partnered with Chatbot, ML, and Engineering leads from discovery through global rollout.",
+      "<strong>7-to-1 style guide consolidation in Contentful:</strong> Audited and unified seven competing style guides into structured semantic tokens and reusable content blocks inside Contentful across 61 languages.",
+      "<strong>Training datasets and voice-and-tone evaluation rubrics:</strong> Curated gold-standard training examples and wrote measurable evaluation criteria so ML teams could score model responses for policy accuracy, plain language, and non-judgmental tone.",
+      "<strong>Human-in-the-loop (HITL) governance workflows:</strong> Mapped role-agnostic handshakes connecting content designers, ML product managers, localization leads, and engineers—eliminating duplicate triage and establishing clear escalation thresholds."
+    ],
+    outcomes: [
+      "Eliminated reactive ticket-triage bottlenecks and restored predictable sprint velocity across Core Support and Smart Solutions squads.",
+      "Established durable semantic standards and HITL governance workflows that remained in active production as of 2026."
+    ],
+    takeaway: "When linguistic rules are structured as machine-readable infrastructure with clear human-in-the-loop guardrails, AI scales clarity rather than compounding policy drift.",
     testimonial: null
   },
+
   "luxe-incentives": {
     client: "Luxe Incentives",
-    title: "Business & AI Transformation: Executive Alignment & Non-Extractive Ops",
-    role: "Strategic Systems & AI Advisory Lead",
-    timeline: "2023–2024",
-    impact: "Executive consensus, AI-enabled proposal workflows, and sales cycle deceleration reduction",
-    durability: "Strategic roadmaps and automated document architectures integrated directly into executive onboarding and quarterly sales execution.",
-    challenge: "A premier corporate incentives firm was experiencing operational bottlenecks during high-volume sales cycles. Bespoke proposal synthesis and multi-stakeholder itinerary creation were demanding excessive manual coordination, pulling executive leadership away from strategic client stewardship.",
-    strategy: "Led executive design thinking and somatic alignment intensives to identify operational friction points across sales, marketing, and client onboarding. Designed and deployed an operational AI enablement roadmap that streamlined proposal architecture and document synthesis while safeguarding the bespoke, high-touch relational craftsmanship critical to luxury incentive clients.",
-    takeaway: "Systemic transformation succeeds only when leadership reaches shared somatic consensus on where friction lives. Deploying AI to absorb administrative drag allows human practitioners to reinvest their energy into high-empathy client relationships.",
+    title: "Business and AI transformation: executive alignment and non-extractive ops",
+    subtitle: "Rebuilding operations for a six-person corporate incentives firm, standing up a connected stack (HubSpot, Airtable, custom GPTs, Canva), and creating branded InDesign proposals that won major accounts.",
+    role: "Strategic systems and AI advisory lead",
+    timeline: "Dec 2023 – Jun 2024",
+    scope: "Six-person executive and account team · Sales, marketing, and operations",
+    impact: "Won enterprise accounts including Abbott, Rocket Money, and Celebrity Cruises",
+    durability: "Strategic roadmaps, Airtable databases, HubSpot pipelines, and proposal templates integrated directly into executive onboarding and quarterly sales execution.",
+    context: "Luxe Incentives designs high-touch corporate incentive travel and executive reward programs where relationship trust and bespoke storytelling close six- and seven-figure enterprise contracts.",
+    challenge: "A lean six-person team was hitting operational bottlenecks during peak sales cycles. Bespoke proposal synthesis, destination research, and multi-stakeholder itinerary creation required hours of manual coordination across disconnected spreadsheets and documents—pulling leadership away from client stewardship.",
+    thinking: "Systemic transformation only sticks when leadership aligns on where friction actually lives. Rather than introducing generic automation that flattened their bespoke voice, I mapped the end-to-end sales and delivery workflow first—using structured databases and custom AI assistants to absorb repetitive research and formatting while preserving human authorship on client strategy.",
+    deliverables: [
+      "<strong>Executive design thinking workshops:</strong> Facilitated multi-session operational alignment intensives across sales, marketing, and account delivery to isolate bottlenecks and establish shared KPIs.",
+      "<strong>Connected operations stack:</strong> Stood up and integrated HubSpot CRM, Airtable relational databases, custom GPTs trained on company voice and destination data, and Canva asset libraries.",
+      "<strong>Branded InDesign proposal architecture:</strong> Engineered modular, high-craft InDesign proposal templates paired with structured intake workflows so the team could assemble tailored enterprise pitches in a fraction of the time.",
+      "<strong>Onboarding and quarterly execution playbooks:</strong> Documented repeatable SOPs enabling staff to run pipeline tracking and proposal generation independently."
+    ],
+    outcomes: [
+      "Compressed proposal turnaround time while freeing executive leadership to focus on high-empathy enterprise negotiation.",
+      "Directly supported winning major corporate accounts including Abbott, Rocket Money, and Celebrity Cruises."
+    ],
+    takeaway: "Deploying AI and structured ops to absorb administrative drag gives lean teams the bandwidth to reinvest their energy into high-trust client relationships.",
     testimonial: {
       quote: "Deiadora's leadership in design thinking workshops has been transformative for our business operations, sales, and marketing strategies. She has a unique ability to facilitate innovative thinking and drive strategic planning, which has resulted in the successful implementation of these strategies.",
       author: "Jacque Busby",
       role: "Chief Incentive Strategist, Luxe Incentives"
     }
   },
+
   "coursera-design-ops": {
     client: "Coursera",
-    title: "Content Design Operations: Enterprise Design System Infrastructure",
-    role: "Lead Content Designer, Design Systems & Operations",
-    timeline: "2021–2022",
-    impact: "Company-wide Content Design System adopted by 100+ product designers and engineers across consumer, enterprise, and university degree platforms",
-    durability: "Official Content Design Guidelines embedded directly into Storybook and Confluence, permanently establishing the platform standard for UI tokens, error states, and component copy.",
-    challenge: "Coursera was scaling rapidly across three distinct product ecosystems—direct-to-consumer learners, accredited university degree programs, and enterprise B2B portals—without a unified semantic infrastructure. Designers and engineers were inventing ad-hoc UI microcopy, resulting in conflicting mental models and cognitive fatigue across global learner surfaces.",
-    strategy: "Conducted an exhaustive 2-year audit of every component across the entire Coursera platform alongside the core design system team. Benchmarked standards against top-tier enterprise design systems (including Intuit, Atlassian, Google, Microsoft, and Apple) and authored Coursera's official Content Design Guidelines. Embedded the complete framework directly into Storybook and Confluence—codifying voice & tone, formatting, numbers, punctuation, accessibility & inclusion, feature naming, UI taxonomy, and an authoritative wordlist.",
-    takeaway: "A design system without content standards is just a box of shapes. When linguistic mechanics are audited, benchmarked, and embedded directly into Storybook alongside code components, you protect both the user's nervous system and the platform's long-term operational integrity.",
+    title: "Content design operations: building Coursera’s content design system from zero",
+    subtitle: "Standing up Coursera’s first content design practice, auditing every platform UI component over two years, benchmarking five industry design systems, and embedding single-source guidelines into Figma, Storybook, and Confluence.",
+    role: "Content design lead (design systems and operations)",
+    timeline: "Nov 2020 – Nov 2022",
+    scope: "200+ designers, PMs, and engineers across 4 product organizations",
+    impact: "Platform-wide Content Design System adopted across consumer, degree, enterprise, and government surfaces",
+    durability: "Official Content Design Guidelines remained embedded in Coursera’s Storybook and Confluence documentation after departure.",
+    context: "When I joined Coursera, the platform was scaling rapidly across four distinct product organizations—Consumer Learners, Accredited University Degrees, Enterprise B2B, and Government—with no centralized content design system or formal Content Ops practice.",
+    challenge: "Over 50 concurrent cross-functional projects were tracked in a single static spreadsheet with no shared naming conventions for design phases or review gates. Product squads wrote UI microcopy, button labels, and error states in isolation—creating conflicting mental models across web and mobile surfaces and accumulating localization and WCAG accessibility debt.",
+    thinking: "A design system without content standards is just a box of shapes—and a static PDF style guide that nobody opens during a sprint solves nothing. To make content standards self-sustaining across 200+ distributed builders, I treated documentation as an engineering-grade product: auditing every live component, benchmarking mature systems, and embedding rules directly inside Figma, Storybook, and Confluence.",
+    deliverables: [
+      "<strong>Two-year platform component audit:</strong> Audited every interactive UI component across Coursera’s web and mobile surfaces alongside Design System Lead Geoff Schuller to map copy patterns, edge cases, and Section 508 / screen-reader rules.",
+      "<strong>Five-system competitive benchmark:</strong> Analyzed design system documentation from Intuit, Atlassian, Google, Microsoft, and Apple to structure an intuitive taxonomy pairing component specs with concrete do/don’t examples.",
+      "<strong>Storybook and Confluence Content Design System:</strong> Authored and published Coursera’s official guidelines covering voice and tone, component usage, formatting, numbers, punctuation, accessibility and inclusion, internationalization, new feature naming, and a canonical product wordlist.",
+      "<strong>Content Design Ops rituals and team scaling:</strong> Facilitated two Miro design-thinking workshops (ported to Confluence) to standardize product lifecycle phase names and assign discipline ambassadors, while hiring and mentoring a team of three content designers."
+    ],
+    table: {
+      headers: ["System benchmarked", "Structural pattern studied", "How it shaped Coursera’s CDS"],
+      rows: [
+        ["<strong>Intuit and Atlassian</strong>", "Component-level do/don’t pairs and voice-to-tone matrices", "Embedded component copy rules directly next to Storybook UI specs"],
+        ["<strong>Google and Microsoft</strong>", "Global localization, punctuation, number formatting, and plain-language rules", "Created standalone reference modules for numbers, punctuation, and i18n"],
+        ["<strong>Apple HIG</strong>", "Action-oriented button labeling, modal hierarchy, and progressive disclosure", "Standardized destructive vs. constructive CTA rules across learner flows"]
+      ]
+    },
+    artifacts: [
+      {
+        src: "/assets/cds-overview.png",
+        driveFile: "screencapture-coursera-atlassian-net-wiki-spaces-CDS-pages-1385267230-Content-Design-System-2022-11-09-17_24_42.png",
+        title: "01. Content Design System architecture hub",
+        desc: "Top-level Confluence navigation organizing Foundations, Voice and tone, Content patterns, Accessibility, and Mechanics for 200+ product builders."
+      },
+      {
+        src: "/assets/cds-voice-tone.png",
+        driveFile: "screencapture-coursera-atlassian-net-wiki-spaces-CDS-pages-1572765727-Voice-and-Tone-2022-11-09-17_26_26.png",
+        title: "02. Voice and tone calibration framework",
+        desc: "Contextual tone guidance helping designers modulate copy from celebratory course milestones to calm, high-stakes assessment and billing errors."
+      },
+      {
+        src: "/assets/cds-accessibility.png",
+        driveFile: "screencapture-coursera-atlassian-net-wiki-spaces-CDS-pages-1855160346-Accessibility-and-Inclusion-2022-11-09-17_25_35.png",
+        title: "03. Accessibility, screen-reader, and inclusion standards",
+        desc: "Actionable rules for alt-text, ARIA labels, plain-language reading levels, and inclusive global terminology across consumer and degree flows."
+      },
+      {
+        src: "/assets/cds-ops-playbook.png",
+        driveFile: "screencapture-coursera-atlassian-net-wiki-spaces-DES-pages-1510375581-Content-Design-Ops-Playbook-2022-11-09-17_22_51.png",
+        title: "04. Content Design Ops playbook and workflow",
+        desc: "End-to-end intake, design-phase naming conventions, and discipline ambassador rituals co-created across 50+ cross-functional partners in Miro and Confluence."
+      }
+    ],
+    outcomes: [
+      "Enabled 200+ product designers, PMs, and frontend engineers to ship consistent, accessible UI copy independently without waiting on central review bottlenecks.",
+      "Established Coursera’s permanent Content Design Ops foundation—and served as the flagship walkthrough for my full-time hire."
+    ],
+    takeaway: "When linguistic mechanics are audited, benchmarked, and embedded directly into Storybook alongside code components, you protect both the learner’s cognitive load and the platform’s long-term operational integrity.",
     testimonial: {
       quote: "While I was managing the Coursera Design System team, she wrote the Content Design Guidelines that all Designers at Coursera use today. Her guidelines enable THEM to write consistently and clearly in every experience they design.",
       author: "Geoff Schuller",
       role: "Former Coursera Design System Lead"
     }
   },
+
   "coursera-academic-integrity": {
     client: "Coursera",
-    title: "Academic Integrity & Trust Systems",
-    role: "Lead Product Content Designer",
+    title: "Academic integrity and trust systems",
+    subtitle: "Re-engineering adversarial anti-cheating flags into calm, educative honor-code pauses—de-escalating learner anxiety, safeguarding completion rates, and maintaining accredited partner standards.",
+    role: "Lead product content designer",
     timeline: "2022",
-    impact: "Preserved verified course completion rates while reducing plagiarism occurrences without punitive lockouts",
-    durability: "Established the platform standard for educational honor code interventions, adopted across high-stakes exam and assignment submission surfaces.",
-    challenge: "Traditional academic anti-cheating workflows were punitive, anxiety-inducing, and adversarial. When legitimate learners encountered suspicious-activity warnings or code similarity flags, threatening compliance copy triggered acute defensiveness and panic, causing high drop-off rates and erosion of institutional trust.",
-    strategy: "Re-engineered integrity touchpoints using somatic de-escalation principles: replaced threatening compliance jargon with transparent, calm boundary reminders, clear honor code resets, and educative correction pathways. Partnered closely with frontend engineering to ensure permission states and edge-case error recovery remained clear and predictable.",
-    takeaway: "True trust cannot be manufactured through surveillance or intimidation. When an interface treats human beings with autonomic dignity during moments of high-stakes evaluation, users naturally respond with integrity. De-escalation UX consistently outperforms punitive containment.",
+    scope: "Graded assessments, peer-reviewed assignments, and accredited degree exams",
+    impact: "Preserved verified course completion rates while reducing repeat honor-code violations",
+    durability: "Established the platform pattern for educational honor-code interventions across high-stakes exam and assignment submission surfaces.",
+    context: "Accredited university partners on Coursera required strict academic integrity safeguards on graded exams and peer-reviewed assignments, while learners—many studying in a second language or returning to formal education after decades—needed clear, fair expectations.",
+    challenge: "Legacy anti-cheating workflows relied on punitive, legalistic compliance language. When legitimate learners triggered suspicious-activity warnings or code/text similarity flags, accusatory copy caused acute panic, confusion over next steps, and avoidable course abandonment.",
+    thinking: "Surveillance and intimidation trigger defensive panic, not academic honesty. By applying de-escalation principles—stating clear boundaries plainly, explaining what triggered a pause without accusation, and offering an immediate, transparent path to review and resubmit—we preserved both institutional rigor and learner dignity.",
+    deliverables: [
+      "<strong>De-escalated honor-code modals and inline alerts:</strong> Rewrote pre-exam acknowledgments, similarity warnings, and submission confirmation flows in plain, non-adversarial language.",
+      "<strong>Edge-case and error recovery matrix:</strong> Partnered closely with frontend engineering (Joyce Lee) to map every permission state, session timeout recovery, and resubmission rule so learners never hit dead ends.",
+      "<strong>University partner alignment framework:</strong> Balanced institutional accreditation requirements with learner-first tone standards across degree and certificate assessments."
+    ],
+    beforeAfter: {
+      beforeCopy: "Warning: Academic integrity violation detected. Your submission has been flagged and may result in course removal.",
+      beforeNote: "Accusatory framing triggered immediate panic and support tickets even when learners simply pasted their own draft notes.",
+      afterCopy: "Pause and review before submitting: Parts of this response closely match an existing source. Review your citations or edit your draft before final submission.",
+      afterNote: "Neutral, actionable guidance clarified the exact issue and gave learners agency to self-correct before final grading."
+    },
+    outcomes: [
+      "Reduced repeat honor-code violations through proactive, plain-language expectation setting before submission.",
+      "Preserved verified course completion rates and eliminated panic-driven support escalations around assessment flags."
+    ],
+    takeaway: "When an interface treats users with calm clarity during high-stakes evaluation, compliance rises naturally without punitive friction.",
     testimonial: {
       quote: "Deiadora is meticulous and thoughtful in her designs and was a wonderful partner and sounding board to have as a frontend engineer. She helped us find clarity and consistency in a complex product space. It was a pleasure to work with her!",
       author: "Joyce Lee",
-      role: "Software Engineer, Netflix (Coursera Cross-Product Partner)"
+      role: "Software Engineer, Netflix (Coursera cross-product partner)"
     }
   },
+
   "airbnb-self-serve": {
     client: "Airbnb",
-    title: "Content Design for Self-Serve Enablement: Sovereign Choice Architecture",
-    role: "Senior Content Designer, Core Support & Self-Serve Enablement",
-    timeline: "2023",
-    impact: "Deflected an estimated $0.75M–$18M in annualized support escalations through self-resolution, rewriting 400+ taxonomy labels across 61 locales",
-    durability: "Non-judgmental decision flows and global findability taxonomies integrated across federated ML search and core Smart Solutions help architecture.",
-    challenge: "When travel disruptions or host cancellations occur, financial stress and boundary violations spike. Legacy cancellation and refund paths were obscured by confusing policy jargon, unclear routing, and high friction—triggering acute host-guest defensiveness and flooding human support teams with costly, avoidable conflict escalations.",
-    strategy: "Re-architected self-serve refund and alteration funnels into sovereign, step-by-step choice architectures. Re-wrote 400+ menu labels and headers into natural, keyword-rich language optimized for federated ML search and localization across 61 locales. Partnered with Chatbot/ML PMs and design to structure intent-aligned CTAs, non-judgmental option labels, and plain-language refund breakdowns before commitment—empowering users to choose the right path with speed and confidence.",
-    takeaway: "True self-serve enablement is not support deflection—it is the restoration of agency. When an interface eliminates coercive friction and provides transparent financial choices during moments of vulnerability, users resolve disputes with autonomic dignity rather than panic.",
+    title: "Content design for self-serve enablement: choice architecture at global scale",
+    subtitle: "Leading an eight-week structured content experiment that became Airbnb’s first self-serve refund resolution experience—rewriting 400+ taxonomy labels across 61 locales and deflecting an estimated $3M+ in annualized support overhead.",
+    role: "Senior content designer, core support and self-serve enablement",
+    timeline: "Feb 2023 – Jul 2023",
+    scope: "61 locales · 400+ taxonomy labels · ID verification, on-trip issues, and refunds",
+    impact: "Deflected an estimated $3M+ in annualized global support overhead",
+    durability: "Non-judgmental decision flows and standardized taxonomy labels integrated across federated ML search, Smart Solutions chat, and Ambassador agent tooling.",
+    context: "Cancellation, reservation alteration, and refund flows represent the highest-stress moments in travel—when guests and hosts face sudden disruptions, financial exposure, and strict policy rules across 61 international locales.",
+    challenge: "Legacy cancellation and refund paths were obscured by dense policy jargon, fragmented navigation labels, and opaque refund math. Users could not see exact payout or refund outcomes before clicking confirm, triggering anxiety, dead-end searches, and costly escalations to live human support agents.",
+    thinking: "True self-serve enablement is not trapping users in a chatbot loop to avoid agent costs—it is giving people uncompromised financial visibility and clear options so they can resolve issues themselves with confidence. That required aligning three layers simultaneously: the Help Center search taxonomy, the step-by-step UI choice architecture, and the internal macros used by support Ambassadors.",
+    deliverables: [
+      "<strong>Eight-week structured content experiment (first self-serve refund flow):</strong> Designed and shipped the structured decision flow that became Airbnb’s first self-serve refund resolution experience—surfacing itemized refund calculations and policy consequences upfront before confirmation.",
+      "<strong>400+ global taxonomy and header rewrite:</strong> Audited and rewrote over 400 Help Center navigation labels and topic headers in Contentful into plain, translation-ready terminology across 61 locales.",
+      "<strong>Federated ML search and chatbot intent alignment:</strong> Partnered with ML Product Managers and UX researchers to structure intent-aligned CTAs and conversational routing nodes matching real user phrasing.",
+      "<strong>Cross-surface terminology sync (ID verification, on-trip issues, refunds):</strong> Shipped copy across three high-visibility support flows and aligned vocabulary between guest screens and internal Ambassador agent tooling."
+    ],
+    outcomes: [
+      "Deflected an estimated $3M+ in annualized global support escalations through higher self-serve task completion.",
+      "Improved search findability and reduced dead-end chatbot loops across 61 localized markets."
+    ],
+    takeaway: "When an interface eliminates coercive friction and shows transparent financial math during moments of stress, users resolve disputes quickly without needing human escalation.",
     testimonial: null
   },
+
   "coursera-degree-application": {
     client: "Coursera",
-    title: "Global Degree Architecture: Multi-Tenant Admissions",
-    role: "Lead Product Content Designer (Partnered with Rahul Kothari, Product Designer)",
-    timeline: "2021–2022",
-    impact: "Architected a canonical multi-page application template balancing international university variance with platform-wide completion integrity",
-    durability: "The canonical multi-page application framework and modular admissions templates established Coursera's permanent institutional standard across subsequent global degree launches.",
-    challenge: "Coursera’s accredited online degree programs were expanding internationally, but partner universities operated radically distinct admissions workflows, document requirements, and verification protocols. Early attempts to force diverse institutions into a rigid US application mold triggered applicant drop-off and institutional friction.",
-    strategy: "Audited admissions architectures across international university partners alongside Product Designer Rahul Kothari. Designed a canonical multi-page application template paired with modular variations to accommodate regional legal, transcript, and intake nuances without fragmenting core design tokens, coinciding with a live degrees marketing redesign that unified pre-application discovery.",
-    takeaway: "Scalable platform architecture must never steamroll institutional sovereignty. By establishing a shared structural spine that flexes for regional and cultural nuances, platforms lift completion velocity while preserving academic rigor.",
+    title: "Global degree architecture: multi-tenant admissions and marketing templates",
+    subtitle: "Partnering with Product Designer Rahul Kothari to audit international university admissions and build a canonical multi-page application framework, alongside redesigning 6 of 8 universal degree marketing templates.",
+    role: "Lead product content designer (partnered with Rahul Kothari, product designer)",
+    timeline: "2021 – 2022",
+    scope: "Domestic and international accredited degree programs (US, UK, EU, India, LATAM)",
+    impact: "Canonical multi-page application framework + 6 of 8 universal degree marketing templates adopted platform-wide",
+    durability: "Established Coursera’s institutional standard across subsequent global degree launches and pre-application discovery pages.",
+    context: "As Coursera scaled accredited bachelor’s and master’s degrees with university partners across the US, UK, Europe, Latin America, and India, every institution brought distinct admissions criteria, credential rules, and statutory disclosures.",
+    challenge: "Early attempts to force diverse international universities into a rigid US admissions form broke down—causing applicant confusion over transcript uploads, English proficiency rules, and deadlines, while pre-application marketing pages lacked a consistent structure to explain program eligibility.",
+    thinking: "Scalable platform architecture cannot steamroll institutional sovereignty. By separating the shared structural spine (progress tracking, save-and-resume states, document checklists) from modular partner slots (regional disclosures, degree-specific prerequisites), we let universities maintain academic autonomy without fragmenting the applicant experience.",
+    deliverables: [
+      "<strong>Canonical multi-page admissions framework:</strong> Audited international university admissions workflows alongside Product Designer Rahul Kothari and engineered a unified step-by-step application template with modular content variations.",
+      "<strong>Universal degree marketing templates (6 of 8):</strong> Redesigned 6 of Coursera’s 8 core degree marketing page templates—including the HEC Paris M.S. in Innovation and Entrepreneurship landing page—standardizing tuition transparency, admissions requirements, curriculum previews, and FAQs.",
+      "<strong>Progressive disclosure and save-state microcopy:</strong> Crafted clear progress indicators and document-checklist guidance to prevent applicant drop-off across multi-week applications."
+    ],
+    outcomes: [
+      "Adopted as Coursera’s operational standard across domestic and international university degree launches.",
+      "Unified pre-application discovery with the admissions funnel while preserving each university’s institutional voice."
+    ],
+    takeaway: "A shared structural spine with modular regional slots lifts completion velocity while honoring university partner requirements.",
     testimonial: {
       quote: "Deiadora has a deep understanding of UX principles and the content she writes feels one with the UI. She is very intentional with the user emotion that needs to be evoked and sets the voice and tone accordingly.",
       author: "Rahul Kothari",
       role: "Technical Product Designer, ServiceNow (Former Coursera Product Designer)"
     }
   },
+
   "coursera-technical-ux": {
     client: "Coursera",
-    title: "Technical UX Writing: Transparent Loading States & Coursera Labs",
-    role: "Lead Technical Content Designer, Coursera Labs & Guided Projects",
-    timeline: "2020–2022",
-    impact: "Lifted learner satisfaction from 67% to 72% in 8 weeks, reduced redundant cloud provisioning reloads, and established platform-wide loading standards",
-    durability: "Staged progress timelines (45s, 90s, 120s) and time-released loading patterns were embedded into the Content Design System and adopted across Coursera Labs, Guided Projects, and non-programming platform surfaces.",
-    challenge: "Launching on-platform programming environments (Coursera Labs, Guided Projects) required 1–3 minutes of heavy backend cloud workspace provisioning. An ambiguous spinner ('Connecting...') and opaque failure messages ('Error: Lab failed to launch, wait a few minutes') trapped learners in cognitive limbo—triggering anxiety, frantic browser refreshes, increased cloud compute costs, and drop-off.",
-    strategy: "Partnered with product designer Vera and PM Emo Tabakov to replace single-line loaders with transparent progress timelines and time-released microcopy ('Preparing files', 'Creating workspace', 'Validating'). Provided time estimates and suggested parallel learning actions (watching preview videos, reviewing keyboard shortcuts) while orchestrating backend auto-recovery messaging to eliminate dead-end states.",
-    takeaway: "Latency is not merely a backend engineering problem; it is a somatic threshold of uncertainty. By replacing opaque loading states with transparent progress architecture, you regulate learner anxiety and turn passive system delay into calm, purposeful momentum.",
+    title: "Technical UX writing: transparent loading states and Coursera Labs",
+    subtitle: "Replacing ambiguous cloud workspace provisioning spinners with staged progress timelines (45s, 90s, 120s) and time-released microcopy—lifting learner satisfaction from 67% to 72% in 8 weeks.",
+    role: "Lead technical content designer, Coursera Labs and Guided Projects",
+    timeline: "2020 – 2022",
+    scope: "Coursera Labs, Guided Projects, and platform-wide latency patterns",
+    impact: "Lifted learner satisfaction from 67% to 72% in 8 weeks and reduced redundant cloud container reloads",
+    durability: "Staged progress timelines and time-released loading patterns were embedded into the Content Design System and adopted across non-programming platform surfaces.",
+    context: "Coursera Labs and Guided Projects enabled learners to run real cloud workspaces (Jupyter Notebooks, VS Code, RStudio, and cloud consoles) directly in the browser without local setup—requiring 1 to 3 minutes of backend container provisioning.",
+    challenge: "An ambiguous spinner ('Connecting...') and cryptic failure states ('Error: Lab failed to launch, wait a few minutes') trapped learners in cognitive uncertainty. Learners assumed the browser had frozen, triggered frantic page refreshes that restarted container spin-up, drove up cloud compute costs, and abandoned labs.",
+    thinking: "Latency is not only a backend engineering metric; it is a user-experience threshold of uncertainty. When learners can see which provisioning step is happening, how long it typically takes, and what productive action they can take while waiting, refresh-induced failures drop immediately.",
+    deliverables: [
+      "<strong>Staged progress timelines (45s / 90s / 120s):</strong> Partnered with Product Designer Vera, PM Emil Tabakov, and data engineering via Jira and Looker to replace generic spinners with sequential system milestones ('Preparing files', 'Creating workspace', 'Validating environment') and realistic time estimates.",
+      "<strong>Parallel learning and auto-recovery microcopy:</strong> Added productive prompts during wait windows (reviewing instructions or keyboard shortcuts) and clear auto-retry messaging when container timeouts occurred.",
+      "<strong>Platform-wide loading state standards:</strong> Documented the staged latency pattern inside Coursera’s Content Design System so non-programming surfaces could reuse the architecture."
+    ],
+    beforeAfter: {
+      beforeCopy: "Connecting... / Error: Lab failed to launch, wait a few minutes.",
+      beforeNote: "Opaque spinner caused learners to hit refresh repeatedly, restarting cloud container spin-up and inflating compute costs.",
+      afterCopy: "Preparing files → Creating workspace → Validating environment (typically 45–90 seconds). Review workspace shortcuts while your lab loads.",
+      afterNote: "Transparent milestones and parallel guidance lifted CSAT from 67% to 72% within 8 weeks."
+    },
+    outcomes: [
+      "Lifted learner satisfaction scores from 67% to 72% within 8 weeks of launch.",
+      "Reduced redundant browser refreshes during cloud container spin-up, lowering wasted compute overhead."
+    ],
+    takeaway: "Transparent system status turns passive backend latency into predictable user momentum.",
     testimonial: {
       quote: "Deiadora is one of those people that goes far and beyond her specific role to support a thriving team culture. She initiated many discussions on emotional intelligence at work and improving collaboration.",
       author: "Emil Tabakov",
       role: "Product, icanpreneur (Former Coursera Labs PM)"
     }
   },
+
   "csushipc-merger": {
     client: "CSU Shiley Haynes Institute",
-    title: "Healthcare Systems: E-Commerce Site Merger & Knowledge Architecture",
-    role: "Information Architect & Lead Content Strategist",
-    timeline: "2020",
-    impact: "Merged 2 disparate healthcare storefronts into a unified platform for 130+ courses, established 11 content models, vetted agency RFPs under CSU budget constraints, and trimmed ~$4K/month in ad waste",
-    durability: "11 foundational content models, clinical course taxonomy, healthcare content style guide, and branded email templates established the permanent operational infrastructure for the CSU Shiley Haynes Institute.",
-    challenge: "The CSU Shiley Haynes Institute for Palliative Care was operating two disconnected e-commerce websites with expired course pages, conflicting course categorizations, and fragmented registration funnels. Clinical practitioners (physicians, nurses, and social workers) faced high friction locating accredited CEU coursework and licensure requirements, leading to high drop-off and executive frustration.",
-    strategy: "Audited and consolidated both live websites into a unified sitemap and content inventory. Guided the executive leadership team through vetting multiple external design agency RFPs under strict California State University fiscal constraints to execute in-house. Designed 11 modular content models and a clinical wayfinding taxonomy across 130+ pages—bringing CEU credit hours, curriculum scopes, and board approvals directly to the forefront while eliminating ~$4,000/month in misdirected Google Ads spend.",
-    takeaway: "Healthcare and palliative care practitioners carry immense daily emotional load. Information architecture in this space must be an act of clinical hospitality: organizing knowledge so cleanly that exhausted professionals can verify accreditation and enroll without cognitive friction.",
+    title: "Healthcare systems: e-commerce site merger and knowledge architecture",
+    subtitle: "Consolidating two disparate healthcare storefronts into a unified platform for 130+ clinical courses, establishing 11 modular content models, vetting agency RFPs under CSU budget constraints, and saving ~$4,000/month in ad waste.",
+    role: "Information architect and lead content strategist",
+    timeline: "Mar 2020 – Aug 2020",
+    scope: "2 websites merged · 130+ clinical continuing-education courses",
+    impact: "11 modular content models, in-house consolidation, and ~$4,000/month in Google Ads waste eliminated",
+    durability: "Eleven foundational content models, clinical course taxonomy, healthcare editorial style guide, and branded email templates established the permanent infrastructure for the Institute.",
+    context: "The CSU Shiley Haynes Institute for Palliative Care provides continuing education and clinical certification courses for physicians, nurses, social workers, and chaplains across California and nationwide.",
+    challenge: "The Institute was maintaining two separate, outdated websites spanning 130+ clinical course pages—with duplicate listings, buried CEU/accreditation requirements, broken registration paths, and roughly $4,000/month in misdirected paid search spend sending clinicians to expired URLs.",
+    thinking: "Healthcare and palliative care practitioners carry heavy clinical workloads. Information architecture in medical continuing education must let exhausted clinicians verify licensing credits, board approvals, and prerequisites in seconds without hunting through buried PDFs.",
+    deliverables: [
+      "<strong>Unified sitemap and 130+ page content audit:</strong> Inventoried both live websites, retired expired courses, and architected a single intuitive navigation structure organized by clinical specialty and credential need.",
+      "<strong>11 modular healthcare content models:</strong> Designed structured course templates surfacing CEU credit hours, nursing/medical board approvals, curriculum learning objectives, and enrollment steps upfront.",
+      "<strong>Executive RFP vetting and in-house execution:</strong> Guided leadership in evaluating external agency RFPs against California State University fiscal constraints, enabling an efficient in-house consolidation.",
+      "<strong>Healthcare style guide and search remediation:</strong> Authored plain-language clinical editorial standards and fixed broken paid-search landing destinations—eliminating ~$4,000/month in ad spend waste."
+    ],
+    outcomes: [
+      "Unified two fragmented digital properties into a single, accessible continuing-education storefront across 130+ courses.",
+      "Saved ~$4,000/month in wasted Google Ads spend while streamlining enrollment for healthcare clinicians."
+    ],
+    takeaway: "Structured content modeling turns sprawling institutional course catalogs into clear, high-trust clinical wayfinding.",
     testimonial: null
   },
+
   "welk-resorts": {
     client: "Welk Resorts",
-    title: "Hospitality Systems: Enterprise Content Migration & Multi-Vendor Governance",
-    role: "Content Operations Lead, Information Architect & QA Lead",
-    timeline: "2019–2020",
-    impact: "Delivered an 80+ page Drupal 8 migration in 8 weeks across 2 dev partners, resolved 100+ QA errors, and supported a launch that yielded $135M in Q1 2020 rental bookings",
-    durability: "Established the enterprise asset naming taxonomy for 1,500+ assets, DAM recommendations, accessibility metadata standards, and compliance playbooks across 8 major resort destinations.",
-    challenge: "Welk Resorts was launching a flagship web redesign to showcase 8 premier vacation destinations and modernize booking paths under an aggressive 8-week timeline. Over 80 pages of legacy content, 1,500+ unorganized media assets, fragmented metadata, and coordination across internal executives and two external development agencies threatened launch velocity and compliance.",
-    strategy: "Built an end-to-end content migration schedule, sitemap, and master inventory tracker. Organized and tagged 1,500+ assets with standardized naming conventions and accessibility alt-text for Drupal 8 and long-term DAM governance. Edited all 80+ pages to align with brand voice and plain-language principles, surfaced legal/design compliance mitigations, and led ongoing QA testing—logging and resolving over 100 bugs across both engineering partners to guarantee a flawless launch.",
-    takeaway: "Enterprise migrations do not fail from lack of content; they fail from lack of structural taxonomy. Establishing rigorous asset naming, cross-vendor handshakes, and proactive QA triage turns high-velocity pressure into calm operational flow.",
+    title: "Hospitality systems: enterprise content migration and multi-vendor governance",
+    subtitle: "Organizing, editing, and migrating 80+ pages and 1,500+ assets into Drupal 8 within an 8-week deadline across two external development agencies, resolving 100+ QA bugs, and supporting a launch that yielded $135M in Q1 2020 bookings.",
+    role: "Content operations lead, information architect, and QA lead",
+    timeline: "Dec 2019 – Jan 2020",
+    scope: "80+ pages · 1,500+ media assets · 8 resort destinations · 2 external dev partners",
+    impact: "On-time 8-week Drupal 8 launch supporting $135M in Q1 2020 rental bookings",
+    durability: "Established the enterprise asset naming taxonomy for 1,500+ files, DAM governance recommendations, WCAG accessibility metadata standards, and compliance playbooks.",
+    context: "Welk Resorts needed to relaunch its flagship hospitality web platform across eight major North American resort destinations on an aggressive 8-week timeline ahead of peak Q1 booking season.",
+    challenge: "Over 80 pages of legacy marketing and booking content, 1,500+ unorganized photography and media files, missing accessibility metadata, and parallel handoffs across internal executives and two external development agencies created severe launch risk.",
+    thinking: "Enterprise CMS migrations rarely fail from a shortage of copy—they fail from missing taxonomy, unstandardized asset filenames, and fractured cross-vendor QA. Establishing strict naming rules, master inventory tracking, and centralized bug triage kept editorial, legal, and both engineering partners aligned.",
+    deliverables: [
+      "<strong>Eight-week migration architecture and inventory tracker:</strong> Built the master sitemap, page-by-page content inventory, and sprint migration schedule across 80+ resort and booking pages.",
+      "<strong>1,500+ asset taxonomy and accessibility alt-text:</strong> Standardized file naming conventions, folder hierarchies, and WCAG-compliant alt-text across 1,500+ media assets for Drupal 8 and long-term DAM governance.",
+      "<strong>Plain-language copy overhaul and compliance review:</strong> Edited all 80+ pages to unify resort brand voice and surface hospitality/timeshare legal disclosures early.",
+      "<strong>Cross-vendor QA triage (100+ bugs resolved):</strong> Led pre-launch quality assurance across both external development partners, logging, prioritizing, and verifying over 100 UI, content, and responsive defects."
+    ],
+    outcomes: [
+      "Delivered the full Drupal 8 platform migration on schedule within the 8-week window with zero critical launch blockers.",
+      "Supported a relaunch that generated $135M in Q1 2020 rental and vacation bookings."
+    ],
+    takeaway: "Rigorous asset taxonomy, clear cross-vendor handoffs, and disciplined QA triage turn tight enterprise deadlines into predictable delivery.",
     testimonial: null
   },
+
   "tiffiney-graham": {
     client: "Tiffiney Graham",
-    title: "Real Estate Systems: Digital & AI Operational Transformation",
-    role: "Systems & AI Advisory Lead",
-    timeline: "2023",
-    impact: "Propelled client to #1 real estate agent in Columbus (RealTrends 2024), top 5 in Georgia, and closed 13 homes in a historically slow month",
-    durability: "Repeatable CRM/AI nurture sequences, customer journey maps, and brand guidelines transferred successfully to a junior marketer, preserving operational autonomy.",
-    challenge: "A veteran real estate agent with over 20 years in a small, competitive market needed to scale her listings, increase average transaction values into luxury tiers, and streamline client conversion without burning out from manual outreach and administrative fragmentation.",
-    strategy: "Conducted design thinking workshops to map customer journeys across buyers, sellers, and investors. Built an end-to-end digital ecosystem integrating Lofty CRM/CMS with AI-powered nurturing sequences, lead capture funnels, and automated content scheduling. Structured multi-channel video and social campaigns that generated an $850K offer within 2 hours of posting, and authored training whiteboards enabling a junior marketer to manage execution independently.",
-    takeaway: "True operational leverage does not replace human relationships—it protects them. By automating administrative friction and multi-channel marketing, solopreneurs gain the sovereignty to focus on high-empathy negotiation and deep client trust.",
+    title: "Real estate systems: digital and AI operational transformation",
+    subtitle: "Engineering end-to-end buyer, seller, and investor journeys, Lofty CRM/AI integrations, and multi-channel launch playbooks that propelled the client to #1 real estate agent in Columbus (RealTrends 2024) and Top 5 in Georgia.",
+    role: "Systems and AI advisory lead",
+    timeline: "Jan 2024 – Mar 2025",
+    scope: "CRM/CMS architecture, AI-assisted nurture workflows, and multi-channel listing launches",
+    impact: "#1 real estate agent in Columbus (RealTrends 2024), Top 5 in Georgia, and 13 homes closed in a slow month",
+    durability: "Repeatable CRM/AI nurture sequences, customer journey maps, and brand guidelines transferred cleanly to an internal junior marketer.",
+    context: "A veteran residential and luxury real estate agent with over 20 years of market experience needed to scale listing volume and expand into higher-value luxury tiers without burning out on manual follow-ups and fragmented marketing.",
+    challenge: "Lead intake, buyer/seller nurturing, listing launches, and social campaigns were handled manually across disconnected tools—capping capacity during peak windows and pulling the principal away from high-trust client representation.",
+    thinking: "Sustainable growth for a high-performing principal requires turning tacit market expertise into repeatable systems that an internal team member can execute. By mapping every client journey stage and automating follow-up sequences inside Lofty CRM, we freed the principal to focus exclusively on negotiation and client advisory.",
+    deliverables: [
+      "<strong>Buyer, seller, and investor journey architecture:</strong> Facilitated design thinking sessions to map decision stages, trust triggers, and communication cadences across client segments.",
+      "<strong>Lofty CRM/CMS and AI nurture automation:</strong> Built automated lead capture funnels, segmented email/SMS nurture sequences, and AI-assisted listing content workflows.",
+      "<strong>High-velocity launch campaigns and handoff SOPs:</strong> Structured multi-channel video and social launch templates (generating an $850K offer within an hour of release) and documented training playbooks enabling a junior marketer to run daily operations independently."
+    ],
+    outcomes: [
+      "Propelled client to #1 real estate agent in Columbus, GA (RealTrends 2024) and Top 5 statewide in Georgia.",
+      "Closed 13 homes in a single historically slow market month while transitioning daily execution to internal staff."
+    ],
+    takeaway: "Well-architected CRM and content workflows multiply a principal’s reach while preserving high-touch client service.",
     testimonial: {
       quote: "Working with D was amazing and stress free. She organized thoroughly, kept us on track, and stuck with the project through the end. One of my best business experiences in 20 years.",
       author: "Tiffiney Graham",
@@ -1191,96 +1369,211 @@ const CASE_DATA = {
   }
 };
 
-const modalScrim = document.getElementById('case-modal');
-const modalClient = document.getElementById('modal-client');
-const modalContent = document.getElementById('modal-content');
-const modalCloseBtn = document.getElementById('modal-close-btn');
+/* ===========================================================================
+   FULL-PAGE CASE STUDY READER ENGINE
+   =========================================================================== */
+const caseReader = document.getElementById('case-reader');
+const readerContent = document.getElementById('reader-content');
+const readerBackBtn = document.getElementById('reader-back-btn');
+const readerPrevBtn = document.getElementById('reader-prev-btn');
+const readerNextBtn = document.getElementById('reader-next-btn');
+let currentCaseIndex = -1;
 
-function openCaseStudy(key) {
+function openCaseStudy(key, updateHash = true) {
+  const idx = CASE_ORDER.indexOf(key);
   const data = CASE_DATA[key];
-  if (!data) return;
+  if (idx === -1 || !data) return;
 
-  modalClient.textContent = data.client + ' // ' + data.timeline;
-  modalContent.innerHTML = `
-    <h3 class="m-title" id="modal-title">${data.title}</h3>
-    <div class="m-meta-bar">
-      <span>Role: <b>${data.role}</b></span>
-      <span>Impact: <b>${data.impact}</b></span>
+  currentCaseIndex = idx;
+  if (updateHash) {
+    history.replaceState(null, '', '#' + key);
+  }
+
+  const prevKey = idx > 0 ? CASE_ORDER[idx - 1] : null;
+  const nextKey = idx < CASE_ORDER.length - 1 ? CASE_ORDER[idx + 1] : null;
+  readerPrevBtn.disabled = !prevKey;
+  readerPrevBtn.style.opacity = prevKey ? '1' : '0.4';
+  readerNextBtn.disabled = !nextKey;
+  readerNextBtn.style.opacity = nextKey ? '1' : '0.4';
+
+  readerContent.innerHTML = `
+    <div class="r-eyebrow">${data.client} // ${data.timeline}</div>
+    <h1 class="r-title">${data.title}</h1>
+    <p class="r-subtitle">${data.subtitle}</p>
+
+    <div class="r-meta-grid">
+      <div class="r-meta-item">
+        <label>Role</label>
+        <span>${data.role}</span>
+      </div>
+      <div class="r-meta-item">
+        <label>Timeline</label>
+        <span>${data.timeline}</span>
+      </div>
+      <div class="r-meta-item">
+        <label>Scope</label>
+        <span>${data.scope}</span>
+      </div>
+      <div class="r-meta-item">
+        <label>Measured impact</label>
+        <span>${data.impact}</span>
+      </div>
     </div>
 
     ${data.durability ? `
-      <div class="m-durability-box">
-        <span class="m-durability-label">Systemic Durability &amp; Adoption</span>
-        <p class="m-durability-text">${data.durability}</p>
+      <div class="r-durability">
+        <span class="r-durability-label">Systemic durability and adoption</span>
+        <p>${data.durability}</p>
       </div>
     ` : ''}
 
-    <div class="m-sec">
-      <h4>The Systemic Challenge</h4>
+    <section class="r-sec">
+      <div class="r-sec-num">01 // Organizational context</div>
+      <h2>Where the system stood</h2>
+      <p>${data.context}</p>
+    </section>
+
+    <section class="r-sec">
+      <div class="r-sec-num">02 // The problem</div>
+      <h2>Friction, risk, and fragmentation</h2>
       <p>${data.challenge}</p>
-    </div>
+    </section>
 
-    <div class="m-sec">
-      <h4>Architectural Strategy &amp; Execution</h4>
-      <p>${data.strategy}</p>
-    </div>
+    <section class="r-sec">
+      <div class="r-sec-num">03 // Content design thinking and approach</div>
+      <h2>How I framed and solved the architecture</h2>
+      <p>${data.thinking}</p>
+      <ul class="r-list">
+        ${data.deliverables.map(item => `<li>${item}</li>`).join('')}
+      </ul>
 
-    <div class="m-sec">
-      <h4>Regenerative Systems Takeaway</h4>
-      <p>${data.takeaway}</p>
-    </div>
+      ${data.table ? `
+        <table class="r-table">
+          <thead>
+            <tr>${data.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${data.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      ` : ''}
+
+      ${data.beforeAfter ? `
+        <div class="r-ba-grid">
+          <div class="r-ba-box">
+            <span class="r-ba-tag">Before // Legacy state</span>
+            <p class="r-ba-copy">&ldquo;${data.beforeAfter.beforeCopy}&rdquo;</p>
+            <p class="r-ba-note">${data.beforeAfter.beforeNote}</p>
+          </div>
+          <div class="r-ba-box after">
+            <span class="r-ba-tag">After // Redesigned experience</span>
+            <p class="r-ba-copy">&ldquo;${data.beforeAfter.afterCopy}&rdquo;</p>
+            <p class="r-ba-note">${data.beforeAfter.afterNote}</p>
+          </div>
+        </div>
+      ` : ''}
+
+      ${data.artifacts && data.artifacts.length ? `
+        <div class="r-artifacts">
+          ${data.artifacts.map(art => `
+            <figure class="r-artifact" style="margin:0;">
+              <div class="r-artifact-media">
+                <img src="${art.src}" alt="${art.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="r-artifact-placeholder" style="display:none;">
+                  [Screenshot artifact ready to link from Google Drive]
+                  <code>${art.driveFile}</code>
+                </div>
+              </div>
+              <figcaption class="r-artifact-cap">
+                <strong>${art.title}</strong>
+                <span>${art.desc}</span>
+              </figcaption>
+            </figure>
+          `).join('')}
+        </div>
+      ` : ''}
+    </section>
+
+    <section class="r-sec">
+      <div class="r-sec-num">04 // Outcomes and durability</div>
+      <h2>Measurable results</h2>
+      <ul class="r-list">
+        ${data.outcomes.map(item => `<li>${item}</li>`).join('')}
+      </ul>
+      <p><strong>Key takeaway:</strong> ${data.takeaway}</p>
+    </section>
 
     ${data.testimonial ? `
-      <div class="m-quote-box">
+      <div class="r-quote-box">
         <p>&ldquo;${data.testimonial.quote}&rdquo;</p>
         <span class="cite">${data.testimonial.author} &mdash; ${data.testimonial.role}</span>
       </div>
     ` : ''}
 
-    <div style="margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--rule-soft);">
-      <a href="mailto:herself@deiadora.com?subject=${encodeURIComponent('Inquiry regarding ' + data.client + ': ' + data.title)}" class="btn-nav" style="display:inline-flex; padding:0.6rem 1rem; color:var(--fg); background:var(--chip-bg-hi); border-color:var(--rule);">
-        Inquire About This Case Study &rarr;
-      </a>
+    <div class="r-footer-nav">
+      <button class="btn-nav" type="button" onclick="closeCaseStudy()">&larr; Back to all 10 case studies</button>
+      <div class="reader-nav-group">
+        ${prevKey ? `<button class="btn-nav" type="button" onclick="openCaseStudy('${prevKey}')">&larr; Previous case study</button>` : ''}
+        ${nextKey ? `<button class="btn-nav" type="button" onclick="openCaseStudy('${nextKey}')">Next case study &rarr;</button>` : ''}
+      </div>
     </div>
   `;
 
-  modalScrim.classList.add('open');
-  modalCloseBtn.focus();
+  document.body.classList.add('reading-case');
+  caseReader.classList.add('open');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  readerBackBtn.focus();
 }
 
-function closeModal() {
-  modalScrim.classList.remove('open');
+function closeCaseStudy() {
+  document.body.classList.remove('reading-case');
+  caseReader.classList.remove('open');
+  history.replaceState(null, '', window.location.pathname);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 document.querySelectorAll('.case-trigger').forEach(btn => {
   btn.addEventListener('click', e => {
     e.stopPropagation();
-    const caseKey = btn.getAttribute('data-case');
-    openCaseStudy(caseKey);
+    openCaseStudy(btn.getAttribute('data-case'));
   });
 });
 
-modalCloseBtn.addEventListener('click', closeModal);
-modalScrim.addEventListener('mousedown', e => {
-  if (e.target === modalScrim) closeModal();
+readerBackBtn.addEventListener('click', closeCaseStudy);
+readerPrevBtn.addEventListener('click', () => {
+  if (currentCaseIndex > 0) openCaseStudy(CASE_ORDER[currentCaseIndex - 1]);
+});
+readerNextBtn.addEventListener('click', () => {
+  if (currentCaseIndex < CASE_ORDER.length - 1) openCaseStudy(CASE_ORDER[currentCaseIndex + 1]);
 });
 
-/* Sovereign Terms & Privacy Modal Engine */
-const legalModal = document.getElementById('legal-modal');
-const legalOpenBtn = document.getElementById('legal-open-btn');
-const legalCloseBtn = document.getElementById('legal-close-btn');
+/* Keyboard Shortcuts */
+window.addEventListener('keydown', e => {
+  if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
+  if (e.key === 't' || e.key === 'T') {
+    themeManual = true;
+    applyTheme(themeName === 'dark' ? 'light' : 'dark');
+  }
+  if (e.key === 'Escape') {
+    closeLegalModal();
+    if (caseReader.classList.contains('open')) closeCaseStudy();
+  }
+});
 
-function openLegalModal() {
-  legalModal.classList.add('open');
-  legalCloseBtn.focus();
-}
-function closeLegalModal() {
-  legalModal.classList.remove('open');
-}
-legalOpenBtn.addEventListener('click', openLegalModal);
-legalCloseBtn.addEventListener('click', closeLegalModal);
+/* Direct URL Hash Support (e.g. /portfolio#coursera-design-ops) */
+window.addEventListener('load', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash && CASE_DATA[hash]) {
+    openCaseStudy(hash, false);
+  }
+});
+
+/* Legal Modal */
+const legalModal = document.getElementById('legal-modal');
+document.getElementById('legal-open-btn').addEventListener('click', () => legalModal.classList.add('open'));
+document.getElementById('legal-close-btn').addEventListener('click', () => legalModal.classList.remove('open'));
 legalModal.addEventListener('mousedown', e => {
-  if (e.target === legalModal) closeLegalModal();
+  if (e.target === legalModal) legalModal.classList.remove('open');
 });
 
 document.getElementById('cr-year').textContent = new Date().getFullYear();

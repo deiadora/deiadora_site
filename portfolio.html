@@ -9,18 +9,15 @@
 <meta name="tdm-reservation" content="1" />
 <meta name="color-scheme" content="dark light" />
 
-<!-- Favicon & Touch Icons -->
 <link rel="icon" type="image/png" href="/deiadora_favicon.png" />
 <link rel="apple-touch-icon" href="/deiadora_favicon.png" />
 
-<!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://deiadora.com/portfolio" />
 <meta property="og:title" content="Work archive and systems case studies — DEIADORA" />
 <meta property="og:description" content="Selected case studies in enterprise tech, AI transformation, content design systems, and regenerative systems architecture by Deiadora Blanche." />
 <meta property="og:image" content="https://deiadora.com/deiadora_banner_sm.jpeg" />
 
-<!-- Twitter / X Cards -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://deiadora.com/portfolio" />
 <meta name="twitter:title" content="Work archive and systems case studies — DEIADORA" />
@@ -30,70 +27,109 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@300;400;500&family=Rye&display=swap" rel="stylesheet">
+
+<!-- Shared Reusable Design Tokens -->
+<link rel="stylesheet" href="/deiadora-tokens.css" />
+
 <style>
-/* ===========================================================================
-   DEIADORA — Portfolio Design Tokens
-   =========================================================================== */
+/* Fallback token definitions if previewed before deiadora-tokens.css is placed in root */
 :root {
   --base-font-size: 16px;
   --font-scale: 1;
-
-  --bg:         #07080b;
-  --bg-2:       #0d0d12;
-  --fg:         #efe7d8;
-  --fg-dim:     rgba(239,231,216,0.74);
-  --fg-faint:   rgba(239,231,216,0.44);
-  --fg-ghost:   rgba(239,231,216,0.18);
-  --rule:       rgba(239,231,216,0.12);
-  --rule-soft:  rgba(239,231,216,0.06);
-  --accent:     #c9a227;
-  --panel-bg:   #090a0e;
-  --chip-bg:    rgba(239,231,216,0.04);
-  --chip-bg-hi: rgba(239,231,216,0.09);
-  --card-bg:    rgba(239,231,216,0.024);
-  --focus:      #ffd86b;
-  --state:      #8c93a8;
-
   --mono:    "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sans:    "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --display: "Rye", Georgia, serif;
+  --bg:           #060812;
+  --bg-2:         #0c1020;
+  --bg-glow:      radial-gradient(circle at 50% 18%, rgba(96, 165, 250, 0.11), rgba(168, 85, 247, 0.06) 44%, rgba(6, 8, 18, 0) 76%);
+  --fg:           #f1f4fa;
+  --fg-dim:       rgba(241, 244, 250, 0.82);
+  --fg-faint:     rgba(241, 244, 250, 0.60);
+  --rule:         rgba(216, 226, 245, 0.18);
+  --rule-soft:    rgba(216, 226, 245, 0.09);
+  --surface:      rgba(11, 15, 29, 0.84);
+  --surface-hi:   rgba(16, 21, 39, 0.95);
+  --chip-bg:      rgba(226, 234, 252, 0.06);
+  --chip-bg-hi:   rgba(226, 234, 252, 0.14);
+  --card-bg:      rgba(226, 234, 252, 0.036);
+  --focus:        #7dd3fc;
+  --gem-emerald:  #34d399;
+  --gem-aquamarine:#5eead4;
+  --gem-sapphire: #60a5fa;
+  --gem-teal:     #22d3ee;
+  --gem-tanzanite:#818cf8;
+  --gem-amethyst: #c084fc;
+  --gem-lapis:    #7dd3fc;
+  --accent:       var(--gem-aquamarine);
+  --grad-prism:   linear-gradient(125deg, var(--gem-emerald), var(--gem-sapphire) 52%, var(--gem-amethyst));
+  --grad-tier-1:  linear-gradient(125deg, var(--gem-emerald), var(--gem-teal));
+  --grad-tier-2:  linear-gradient(125deg, var(--gem-sapphire), var(--gem-tanzanite));
+  --grad-tier-3:  linear-gradient(125deg, var(--gem-amethyst), var(--gem-lapis));
 }
 
 :root[data-theme="light"] {
-  --bg:         #f7f5f0;
-  --bg-2:       #efece4;
-  --fg:         #1d1b18;
-  --fg-dim:     rgba(29,27,24,0.80);
-  --fg-faint:   rgba(29,27,24,0.52);
-  --fg-ghost:   rgba(29,27,24,0.16);
-  --rule:       rgba(29,27,24,0.14);
-  --rule-soft:  rgba(29,27,24,0.07);
-  --accent:     #9a6b14;
-  --panel-bg:   #f7f5f0;
-  --chip-bg:    rgba(29,27,24,0.038);
-  --chip-bg-hi: rgba(29,27,24,0.08);
-  --card-bg:    rgba(29,27,24,0.022);
-  --focus:      #7a4a00;
-  --state:      #5a6070;
+  --bg:           #f5f7fb;
+  --bg-2:         #ebf0f7;
+  --bg-glow:      radial-gradient(circle at 50% 18%, rgba(45, 212, 191, 0.14), rgba(129, 140, 248, 0.09) 46%, rgba(245, 247, 251, 0) 76%);
+  --fg:           #121726;
+  --fg-dim:       rgba(18, 23, 38, 0.82);
+  --fg-faint:     rgba(18, 23, 38, 0.64);
+  --rule:         rgba(18, 23, 38, 0.16);
+  --rule-soft:    rgba(18, 23, 38, 0.09);
+  --surface:      rgba(250, 251, 254, 0.88);
+  --surface-hi:   rgba(255, 255, 255, 0.96);
+  --chip-bg:      rgba(18, 23, 38, 0.05);
+  --chip-bg-hi:   rgba(18, 23, 38, 0.11);
+  --card-bg:      rgba(255, 255, 255, 0.72);
+  --focus:        #1d4ed8;
+  --gem-emerald:  #0b6e52;
+  --gem-aquamarine:#0f766e;
+  --gem-sapphire: #1d4ed8;
+  --gem-teal:     #0e7490;
+  --gem-tanzanite:#4338ca;
+  --gem-amethyst: #7e22ce;
+  --gem-lapis:    #1e40af;
+  --accent:       var(--gem-aquamarine);
 }
 
 * { box-sizing: border-box; }
 html { font-size: calc(var(--base-font-size) * var(--font-scale)); scroll-behavior: smooth; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   line-height: 1.65;
-  transition: background-color .35s ease, color .35s ease;
+  transition: background-color .4s ease, color .4s ease;
+  position: relative;
 }
 
+/* Luminous Ambient Laboratory Backdrop */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--bg-glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#portfolio-index, .case-reader-view { position: relative; z-index: 1; }
+
 :focus { outline: none; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 #skip {
   position: fixed; top: -100px; left: 16px; z-index: 100;
-  background: var(--panel-bg); color: var(--fg); border: 1px solid var(--rule);
+  background: var(--surface-hi); color: var(--fg); border: 1px solid var(--rule);
   font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em;
-  padding: 0.6rem 1rem; border-radius: 3px; text-decoration: none;
+  padding: 0.65rem 1rem; border-radius: 4px; text-decoration: none;
   transition: top .2s ease;
 }
 #skip:focus { top: 16px; }
@@ -104,111 +140,163 @@ body {
 /* Header */
 header.site-header {
   position: sticky; top: 0; z-index: 40;
-  background: var(--bg);
+  background: var(--surface);
   border-bottom: 1px solid var(--rule-soft);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 1.05rem 0;
+  padding: 1rem 0;
 }
 .brand-link {
   display: inline-flex; align-items: baseline; gap: 0.6rem;
   text-decoration: none; color: var(--fg);
 }
 .brand-link .mark { font-family: var(--display); font-size: 1.35rem; line-height: 1; letter-spacing: 0.02em; }
-.brand-link .sub {
-  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
-  color: var(--fg-faint);
-}
-.nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+.brand-link .sub { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--fg-faint); }
+
+.nav-actions { display: flex; align-items: center; gap: 0.55rem; }
 .btn-nav {
   appearance: none; cursor: pointer; text-decoration: none;
-  background: var(--chip-bg); border: 1px solid var(--rule-soft); color: var(--fg-dim);
-  font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
-  padding: 0.44rem 0.78rem; border-radius: 3px;
+  background: var(--chip-bg); border: 1px solid var(--rule); color: var(--fg-dim);
+  font-family: var(--sans); font-size: 0.76rem; font-weight: 500;
+  padding: 0.45rem 0.82rem; border-radius: 4px;
   display: inline-flex; align-items: center; gap: 0.4rem;
   transition: background .2s ease, color .2s ease, border-color .2s ease;
   line-height: 1.1;
 }
-.btn-nav:hover { background: var(--chip-bg-hi); color: var(--fg); border-color: var(--rule); }
-.btn-nav .kbd { font-family: var(--mono); font-size: 0.62rem; opacity: .55; }
+.btn-nav:hover { background: var(--chip-bg-hi); color: var(--fg); border-color: var(--accent); }
+.btn-nav .kbd { font-family: var(--mono); font-size: 0.62rem; opacity: 0.6; }
 
-/* Hero */
-.hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule-soft); }
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
-  color: var(--accent); margin-bottom: 1rem;
+/* Hero Section with Subtle Geometric Lattice */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.8rem 0 3.4rem;
+  border-bottom: 1px solid var(--rule-soft);
 }
-.hero-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.hero-geo {
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 440px;
+  height: 440px;
+  opacity: 0.14;
+  pointer-events: none;
+  color: var(--gem-sapphire);
+}
+:root[data-theme="light"] .hero-geo { opacity: 0.12; color: var(--gem-teal); }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em;
+  color: var(--accent); margin-bottom: 1.1rem;
+}
+.hero-tag .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--grad-prism);
+}
 .hero h1 {
-  font-family: var(--sans); font-size: clamp(2rem, 4.2vw, 3.1rem);
-  font-weight: 600; line-height: 1.15; letter-spacing: -0.02em;
-  margin: 0 0 1.2rem; max-width: 820px;
+  font-family: var(--sans); font-size: clamp(2rem, 4.2vw, 3.15rem);
+  font-weight: 600; line-height: 1.14; letter-spacing: -0.02em;
+  margin: 0 0 1.25rem; max-width: 820px; position: relative;
 }
 .hero p.lead {
   font-size: clamp(1rem, 1.4vw, 1.12rem);
-  color: var(--fg-dim); max-width: 760px; margin: 0 0 1.8rem;
-  line-height: 1.7;
+  color: var(--fg-dim); max-width: 740px; margin: 0 0 2rem;
+  line-height: 1.72; position: relative;
 }
 .hero-meta-row {
   display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center;
   font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em;
   color: var(--fg-faint);
-  padding-top: 1.2rem; border-top: 1px solid var(--rule-soft);
+  padding-top: 1.25rem; border-top: 1px solid var(--rule-soft);
+  position: relative;
 }
 .hero-meta-row span b { color: var(--fg); font-weight: 500; }
 
 /* Filter Strip */
 .filter-strip {
-  position: sticky; top: 56px; z-index: 30;
-  background: var(--bg);
+  position: sticky; top: 57px; z-index: 30;
+  background: var(--surface);
   border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
   padding: 0.75rem 0;
 }
 .filter-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; overflow-x: auto; }
-.filter-tabs { display: flex; gap: 0.35rem; align-items: center; }
+.filter-tabs { display: flex; gap: 0.4rem; align-items: center; }
 .f-tab {
-  appearance: none; cursor: pointer; background: transparent; border: 0;
+  appearance: none; cursor: pointer; background: transparent;
+  border: 1px solid transparent;
   color: var(--fg-faint); font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
-  padding: 0.38rem 0.78rem; border-radius: 3px; white-space: nowrap;
-  transition: color .2s ease, background .2s ease;
+  padding: 0.4rem 0.82rem; border-radius: 4px; white-space: nowrap;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
-.f-tab:hover { color: var(--fg); }
-.f-tab.active { background: var(--chip-bg-hi); color: var(--fg); font-weight: 600; }
-.f-count { font-family: var(--mono); font-size: 0.65rem; color: var(--fg-faint); margin-left: 0.25rem; }
+.f-tab:hover { color: var(--fg); background: var(--chip-bg); }
+.f-tab.active {
+  background: var(--chip-bg-hi);
+  border-color: var(--accent);
+  color: var(--fg);
+  font-weight: 600;
+}
+.f-count { font-family: var(--mono); font-size: 0.65rem; color: var(--fg-faint); margin-left: 0.28rem; }
 
-/* Tier Sections */
-.tier-section { padding: 4rem 0 1.8rem; }
-.tier-header { margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+/* Tier Sections & Gemstone Accent Coding */
+.tier-section { padding: 4.2rem 0 2rem; }
+.tier-section[data-tier="tier-1"] { --tier-accent: var(--gem-emerald); --tier-grad: var(--grad-tier-1); }
+.tier-section[data-tier="tier-2"] { --tier-accent: var(--gem-sapphire); --tier-grad: var(--grad-tier-2); }
+.tier-section[data-tier="tier-3"] { --tier-accent: var(--gem-amethyst); --tier-grad: var(--grad-tier-3); }
+
+.tier-header { margin-bottom: 2.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .tier-num {
   font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--tier-accent, var(--accent));
 }
-.tier-header h2 { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.01em; margin: 0; color: var(--fg); }
-.tier-header p { margin: 0; font-size: 0.9rem; color: var(--fg-dim); max-width: 660px; }
+.tier-header h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.015em; margin: 0; color: var(--fg); }
+.tier-header p { margin: 0; font-size: 0.92rem; color: var(--fg-dim); max-width: 680px; }
 
-/* Case Study Grid & Cards */
+/* Case Study Grid & Full-Card Clickable Targets */
 .case-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.4rem;
+  gap: 1.5rem;
 }
 .case-card {
   background: var(--card-bg);
-  border: 1px solid var(--rule-soft);
-  border-radius: 4px;
-  padding: 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.65rem;
   display: flex; flex-direction: column; justify-content: space-between;
-  transition: border-color .25s ease, background-color .25s ease, transform .2s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color .25s ease, background-color .25s ease, transform .22s ease, box-shadow .25s ease;
 }
-.case-card:hover {
-  border-color: var(--rule);
-  background: var(--chip-bg);
+.case-card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--tier-grad, var(--grad-prism));
+  opacity: 0.72;
+  transition: opacity .25s ease;
+}
+.case-card:hover, .case-card:focus-visible {
+  border-color: var(--tier-accent, var(--accent));
+  background: var(--surface);
   transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
 }
+:root[data-theme="light"] .case-card:hover, :root[data-theme="light"] .case-card:focus-visible {
+  box-shadow: 0 14px 32px rgba(18, 23, 38, 0.09);
+}
+.case-card:hover::before, .case-card:focus-visible::before { opacity: 1; }
+.case-card:hover .case-trigger, .case-card:focus-visible .case-trigger { color: var(--tier-accent, var(--accent)); }
+.case-card:hover .case-trigger .arrow, .case-card:focus-visible .case-trigger .arrow { transform: translateX(4px); }
+
 .case-top { margin-bottom: 1.3rem; }
 .case-badge-row {
   display: flex; align-items: center; justify-content: space-between;
@@ -216,15 +304,16 @@ header.site-header {
 }
 .case-client {
   font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.06em; color: var(--accent);
+  letter-spacing: 0.06em; color: var(--tier-accent, var(--accent));
 }
 .case-year { font-family: var(--mono); font-size: 0.66rem; color: var(--fg-faint); }
-.case-card h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.3; margin: 0 0 0.65rem; color: var(--fg); }
-.case-card p.case-summary { font-size: 0.88rem; color: var(--fg-dim); line-height: 1.6; margin: 0 0 1rem; }
-.case-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+.case-card h3 { font-size: 1.24rem; font-weight: 600; line-height: 1.3; margin: 0 0 0.7rem; color: var(--fg); }
+.case-card p.case-summary { font-size: 0.89rem; color: var(--fg-dim); line-height: 1.62; margin: 0 0 1rem; }
+
+.case-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
 .case-tag {
-  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.03em;
-  padding: 0.25rem 0.48rem; border-radius: 2px;
+  font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.03em;
+  padding: 0.26rem 0.52rem; border-radius: 3px;
   background: var(--chip-bg); border: 1px solid var(--rule-soft);
   color: var(--fg-faint);
 }
@@ -236,109 +325,108 @@ header.site-header {
 }
 .case-trigger {
   appearance: none; cursor: pointer; background: transparent; border: 0; padding: 0;
-  color: var(--fg); font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
-  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: var(--fg); font-family: var(--sans); font-size: 0.84rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 0.45rem;
   transition: color .2s ease;
 }
-.case-trigger:hover { color: var(--accent); }
 .case-trigger .arrow { font-family: var(--mono); transition: transform .2s ease; }
-.case-card:hover .case-trigger .arrow { transform: translateX(3px); }
 
 .card-quote {
-  margin-top: 1rem; padding: 0.85rem 0.95rem;
-  border-left: 2px solid var(--rule);
+  margin-top: 1rem; padding: 0.9rem 1rem;
+  border-left: 2px solid var(--tier-accent, var(--rule));
   background: var(--chip-bg);
-  border-radius: 0 3px 3px 0;
-  font-size: 0.8rem; font-style: italic; color: var(--fg-dim);
-  line-height: 1.5;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.81rem; font-style: italic; color: var(--fg-dim);
+  line-height: 1.55;
 }
 .card-quote-author {
-  display: block; margin-top: 0.4rem;
+  display: block; margin-top: 0.45rem;
   font-family: var(--mono); font-size: 0.64rem; font-style: normal;
   color: var(--fg-faint);
 }
 
 /* Testimonials */
 .testimonials-section {
-  padding: 4.5rem 0;
+  padding: 4.6rem 0;
   border-top: 1px solid var(--rule);
   background: var(--bg-2);
 }
 .testi-header { margin-bottom: 2.4rem; text-align: left; }
+.testi-header .tier-num { color: var(--accent); }
 .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
 .testi-card {
   background: var(--card-bg);
-  border: 1px solid var(--rule-soft);
-  border-radius: 4px;
-  padding: 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.65rem;
   display: flex; flex-direction: column; justify-content: space-between;
 }
-.testi-text { font-size: 0.88rem; line-height: 1.65; color: var(--fg-dim); margin: 0 0 1.2rem; font-style: italic; }
+.testi-text { font-size: 0.9rem; line-height: 1.66; color: var(--fg-dim); margin: 0 0 1.25rem; font-style: italic; }
 .testi-author { display: flex; flex-direction: column; gap: 0.15rem; border-top: 1px solid var(--rule-soft); padding-top: 0.85rem; }
-.testi-name { font-size: 0.84rem; font-weight: 600; color: var(--fg); }
+.testi-name { font-size: 0.86rem; font-weight: 600; color: var(--fg); }
 .testi-role { font-family: var(--mono); font-size: 0.66rem; color: var(--fg-faint); }
 
 /* ===========================================================================
-   FULL-PAGE CASE STUDY READER VIEW (Replaces narrow side drawer for full story)
+   FULL-PAGE CASE STUDY READER VIEW
    =========================================================================== */
 .case-reader-view {
   display: none;
   min-height: 100vh;
-  background: var(--bg);
+  background: transparent;
 }
 .case-reader-view.open { display: block; }
 body.reading-case #portfolio-index { display: none; }
 
 .reader-topbar {
   position: sticky; top: 0; z-index: 50;
-  background: var(--bg);
+  background: var(--surface);
   border-bottom: 1px solid var(--rule);
   padding: 0.9rem 0;
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
 }
-.reader-topbar-inner {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+.reader-topbar::after {
+  content: ""; display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--grad-prism); opacity: 0.7;
 }
-.reader-nav-group { display: flex; align-items: center; gap: 0.6rem; }
+.reader-topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.reader-nav-group { display: flex; align-items: center; gap: 0.55rem; }
 
-.reader-article { padding: 3.5rem 0 5.5rem; }
+.reader-article { padding: 3.6rem 0 5.5rem; }
 .r-eyebrow {
   font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
-  color: var(--accent); margin-bottom: 0.7rem;
+  color: var(--accent); margin-bottom: 0.75rem;
 }
 .r-title {
-  font-size: clamp(1.85rem, 3.6vw, 2.7rem); font-weight: 600;
-  line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 1rem; color: var(--fg);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 600;
+  line-height: 1.16; letter-spacing: -0.02em; margin: 0 0 1.05rem; color: var(--fg);
 }
-.r-subtitle {
-  font-size: 1.1rem; color: var(--fg-dim); line-height: 1.65;
-  margin: 0 0 2rem;
-}
+.r-subtitle { font-size: 1.1rem; color: var(--fg-dim); line-height: 1.66; margin: 0 0 2.1rem; }
 
 .r-meta-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 1.2rem; padding: 1.35rem; margin-bottom: 2.8rem;
-  background: var(--card-bg); border: 1px solid var(--rule); border-radius: 4px;
+  gap: 1.2rem; padding: 1.4rem; margin-bottom: 2.6rem;
+  background: var(--card-bg); border: 1px solid var(--rule); border-radius: 8px;
 }
 .r-meta-item label {
   display: block; font-family: var(--mono); font-size: 0.65rem;
   letter-spacing: 0.06em; color: var(--fg-faint); margin-bottom: 0.25rem;
 }
-.r-meta-item span { font-size: 0.88rem; font-weight: 500; color: var(--fg); }
+.r-meta-item span { font-size: 0.9rem; font-weight: 500; color: var(--fg); }
 
 .r-durability {
-  background: var(--chip-bg);
+  background: var(--surface);
   border: 1px solid var(--rule);
   border-left: 3px solid var(--accent);
-  border-radius: 0 4px 4px 0;
-  padding: 1.15rem 1.35rem;
+  border-radius: 0 8px 8px 0;
+  padding: 1.2rem 1.4rem;
   margin-bottom: 3rem;
 }
 .r-durability-label {
   font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
   color: var(--accent); display: block; margin-bottom: 0.35rem;
 }
-.r-durability p { font-size: 0.92rem; color: var(--fg-dim); margin: 0; }
+.r-durability p { font-size: 0.93rem; color: var(--fg-dim); margin: 0; }
 
 .r-sec { margin-bottom: 3.4rem; }
 .r-sec-num {
@@ -346,22 +434,21 @@ body.reading-case #portfolio-index { display: none; }
   color: var(--accent); margin-bottom: 0.35rem;
 }
 .r-sec h2 {
-  font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em;
+  font-size: 1.48rem; font-weight: 600; letter-spacing: -0.01em;
   margin: 0 0 1rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--rule-soft);
   color: var(--fg);
 }
 .r-sec p { font-size: 0.98rem; line-height: 1.72; color: var(--fg-dim); margin: 0 0 1.1rem; }
 .r-list { margin: 0.8rem 0 1.4rem; padding-left: 1.3rem; color: var(--fg-dim); }
-.r-list li { margin-bottom: 0.75rem; font-size: 0.96rem; line-height: 1.65; }
+.r-list li { margin-bottom: 0.78rem; font-size: 0.96rem; line-height: 1.66; }
 .r-list li strong { color: var(--fg); }
 
-/* Tables inside case studies */
 .r-table {
-  width: 100%; border-collapse: collapse; margin: 1.5rem 0;
-  font-size: 0.88rem; border: 1px solid var(--rule);
+  width: 100%; border-collapse: collapse; margin: 1.6rem 0;
+  font-size: 0.88rem; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
 }
 .r-table th, .r-table td {
-  text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule-soft);
+  text-align: left; padding: 0.88rem 1rem; border-bottom: 1px solid var(--rule-soft);
 }
 .r-table th {
   font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.05em;
@@ -370,38 +457,27 @@ body.reading-case #portfolio-index { display: none; }
 .r-table td { color: var(--fg-dim); }
 .r-table td strong { color: var(--fg); }
 
-/* Before / After Microcopy Blocks */
-.r-ba-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.2rem; margin: 1.5rem 0;
-}
+.r-ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin: 1.6rem 0; }
 .r-ba-box {
-  padding: 1.2rem 1.35rem; border-radius: 4px;
+  padding: 1.25rem 1.4rem; border-radius: 8px;
   border: 1px solid var(--rule); background: var(--card-bg);
 }
-.r-ba-box.after { border-left: 3px solid var(--accent); }
-.r-ba-tag {
-  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
-  display: block; margin-bottom: 0.5rem; color: var(--fg-faint);
-}
-.r-ba-box.after .r-ba-tag { color: var(--accent); }
-.r-ba-copy { font-size: 0.92rem; color: var(--fg); margin: 0 0 0.5rem; font-weight: 500; }
-.r-ba-note { font-size: 0.82rem; color: var(--fg-dim); margin: 0; }
+.r-ba-box.after { border-left: 3px solid var(--gem-emerald); }
+.r-ba-tag { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; display: block; margin-bottom: 0.5rem; color: var(--fg-faint); }
+.r-ba-box.after .r-ba-tag { color: var(--gem-emerald); }
+.r-ba-copy { font-size: 0.94rem; color: var(--fg); margin: 0 0 0.5rem; font-weight: 500; }
+.r-ba-note { font-size: 0.84rem; color: var(--fg-dim); margin: 0; }
 
-/* Screenshot & Artifact Frames */
-.r-artifacts {
-  display: grid; grid-template-columns: 1fr;
-  gap: 1.8rem; margin: 2rem 0;
-}
+.r-artifacts { display: grid; grid-template-columns: 1fr; gap: 1.8rem; margin: 2rem 0; }
 .r-artifact {
   background: var(--card-bg); border: 1px solid var(--rule);
-  border-radius: 4px; overflow: hidden;
+  border-radius: 8px; overflow: hidden;
 }
 .r-artifact-media {
   background: var(--bg-2); border-bottom: 1px solid var(--rule-soft);
   padding: 1.5rem; text-align: center;
 }
-.r-artifact-media img { width: 100%; height: auto; display: block; border-radius: 2px; }
+.r-artifact-media img { width: 100%; height: auto; display: block; border-radius: 4px; }
 .r-artifact-placeholder {
   padding: 1.5rem; font-family: var(--mono); font-size: 0.72rem;
   color: var(--fg-faint); line-height: 1.6;
@@ -410,19 +486,16 @@ body.reading-case #portfolio-index { display: none; }
   display: block; margin-top: 0.45rem; color: var(--accent);
   word-break: break-all; font-size: 0.68rem;
 }
-.r-artifact-cap { padding: 1.1rem 1.35rem; }
-.r-artifact-cap strong { display: block; font-size: 0.9rem; color: var(--fg); margin-bottom: 0.25rem; }
-.r-artifact-cap span { font-size: 0.84rem; color: var(--fg-dim); }
+.r-artifact-cap { padding: 1.15rem 1.35rem; }
+.r-artifact-cap strong { display: block; font-size: 0.92rem; color: var(--fg); margin-bottom: 0.25rem; }
+.r-artifact-cap span { font-size: 0.85rem; color: var(--fg-dim); }
 
 .r-quote-box {
-  background: var(--chip-bg); border-left: 3px solid var(--accent);
-  padding: 1.4rem 1.6rem; border-radius: 0 4px 4px 0; margin: 2.2rem 0;
+  background: var(--surface); border-left: 3px solid var(--accent);
+  padding: 1.45rem 1.65rem; border-radius: 0 8px 8px 0; margin: 2.2rem 0;
 }
 .r-quote-box p { font-size: 1rem; font-style: italic; color: var(--fg); margin: 0; }
-.r-quote-box .cite {
-  display: block; font-family: var(--mono); font-size: 0.7rem;
-  font-style: normal; margin-top: 0.6rem; color: var(--fg-faint);
-}
+.r-quote-box .cite { display: block; font-family: var(--mono); font-size: 0.7rem; font-style: normal; margin-top: 0.6rem; color: var(--fg-faint); }
 
 .r-footer-nav {
   margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--rule);
@@ -432,15 +505,16 @@ body.reading-case #portfolio-index { display: none; }
 /* Legal Modal */
 .modal-scrim {
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(4, 6, 14, 0.72);
   backdrop-filter: blur(12px);
   display: flex; justify-content: flex-end;
   opacity: 0; pointer-events: none; transition: opacity .3s ease;
 }
+:root[data-theme="light"] .modal-scrim { background: rgba(18, 23, 38, 0.45); }
 .modal-scrim.open { opacity: 1; pointer-events: auto; }
 .modal-drawer {
   width: min(760px, 94vw); height: 100%;
-  background: var(--panel-bg); border-left: 1px solid var(--rule);
+  background: var(--surface-hi); border-left: 1px solid var(--rule);
   display: flex; flex-direction: column; overflow: hidden;
 }
 .modal-head {
@@ -448,8 +522,8 @@ body.reading-case #portfolio-index { display: none; }
   display: flex; align-items: center; justify-content: space-between;
 }
 .modal-body { overflow-y: auto; padding: 2.2rem; flex: 1; }
-.modal-body h3 { font-size: 1.6rem; margin: 0 0 1rem; }
-.modal-body h4 { font-family: var(--mono); font-size: 0.78rem; color: var(--state); margin: 1.8rem 0 0.7rem; }
+.modal-body h3 { font-size: 1.55rem; margin: 0 0 1rem; }
+.modal-body h4 { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); margin: 1.8rem 0 0.7rem; }
 .modal-body p, .modal-body li { font-size: 0.92rem; color: var(--fg-dim); }
 
 /* Footer */
@@ -462,10 +536,11 @@ footer.site-footer {
 .footer-socials { display: flex; gap: 0.65rem; }
 .footer-socials a {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 2rem; height: 2rem; border: 1px solid var(--rule-soft);
-  border-radius: 3px; color: var(--fg-dim); text-decoration: none;
+  width: 2.1rem; height: 2.1rem; border: 1px solid var(--rule);
+  border-radius: 4px; color: var(--fg-dim); text-decoration: none;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
 }
-.footer-socials a:hover { color: var(--fg); border-color: var(--rule); }
+.footer-socials a:hover { color: var(--fg); border-color: var(--accent); background: var(--chip-bg); }
 .footer-socials svg { width: 0.9rem; height: 0.9rem; fill: currentColor; }
 .footer-subrow {
   margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule-soft);
@@ -480,14 +555,19 @@ footer.site-footer {
 .btn-legal-link:hover { color: var(--accent); }
 
 @media (max-width: 768px) {
-  .hero { padding: 3rem 0 2rem; }
+  .hero { padding: 3.2rem 0 2.2rem; }
+  .hero-geo { width: 260px; height: 260px; right: -80px; opacity: 0.08; }
   .case-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 </style>
 </head>
 <body>
 
 <a id="skip" href="#main-content">Skip to portfolio case studies</a>
+<div id="a11y-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- =========================================================================
      PORTFOLIO INDEX VIEW (10 CASE STUDIES)
@@ -506,7 +586,7 @@ footer.site-footer {
           <a href="https://deiadora.com" class="btn-nav">
             <span aria-hidden="true">&larr;</span> <span>Homebase</span>
           </a>
-          <button class="btn-nav" id="btn-theme" type="button" aria-pressed="false" aria-label="Toggle theme">
+          <button class="btn-nav" id="btn-theme" type="button" aria-label="Switch to light theme">
             <span id="theme-label">Light</span><span class="kbd" aria-hidden="true">T</span>
           </button>
         </div>
@@ -518,9 +598,21 @@ footer.site-footer {
 
     <!-- Hero -->
     <section class="hero">
+      <svg class="hero-geo" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <circle cx="200" cy="200" r="170" stroke="currentColor" stroke-width="0.8"/>
+        <circle cx="200" cy="200" r="118" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 5"/>
+        <circle cx="155" cy="200" r="95" stroke="currentColor" stroke-width="0.7"/>
+        <circle cx="245" cy="200" r="95" stroke="currentColor" stroke-width="0.7"/>
+        <polygon points="200,30 347,115 347,285 200,370 53,285 53,115" stroke="currentColor" stroke-width="0.7"/>
+        <polygon points="200,82 302,141 302,259 200,318 98,259 98,141" stroke="currentColor" stroke-width="0.6"/>
+        <line x1="200" y1="30" x2="200" y2="370" stroke="currentColor" stroke-width="0.5"/>
+        <line x1="53" y1="115" x2="347" y2="285" stroke="currentColor" stroke-width="0.5"/>
+        <line x1="347" y1="115" x2="53" y2="285" stroke="currentColor" stroke-width="0.5"/>
+      </svg>
+
       <div class="wrap">
         <div class="hero-tag">
-          <span class="dot"></span> <span>Selected enterprise and systems archive</span>
+          <span class="dot" aria-hidden="true"></span> <span>Selected enterprise and systems archive</span>
         </div>
         <h1>Designing software that honors human nervous systems and scales with operational clarity.</h1>
         <p class="lead">
@@ -559,12 +651,11 @@ footer.site-footer {
         </div>
 
         <div class="case-grid">
-          <!-- 1. Airbnb AI & Content Ops -->
-          <article class="case-card" data-project="airbnb-ai-ops">
+          <article class="case-card" data-project="airbnb-ai-ops" data-case="airbnb-ai-ops" tabindex="0" role="button" aria-label="Read case study: Airbnb — AI and content ops: semantic infrastructure">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Airbnb</span>
-                <span class="case-year">Feb 2023 – Jul 2023</span>
+                <span class="case-year">Feb–Jul 2023</span>
               </div>
               <h3>AI and content ops: semantic infrastructure</h3>
               <p class="case-summary">
@@ -577,18 +668,17 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="airbnb-ai-ops">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
 
-          <!-- 2. Luxe Incentives -->
-          <article class="case-card" data-project="luxe-incentives">
+          <article class="case-card" data-project="luxe-incentives" data-case="luxe-incentives" tabindex="0" role="button" aria-label="Read case study: Luxe Incentives — Business and AI transformation: executive alignment">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Luxe Incentives</span>
-                <span class="case-year">Dec 2023 – Jun 2024</span>
+                <span class="case-year">Dec 2023–Jun 2024</span>
               </div>
               <h3>Business and AI transformation: executive alignment</h3>
               <p class="case-summary">
@@ -605,18 +695,17 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="luxe-incentives">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
 
-          <!-- 3. Coursera Content Design Ops -->
-          <article class="case-card" data-project="coursera-design-ops">
+          <article class="case-card" data-project="coursera-design-ops" data-case="coursera-design-ops" tabindex="0" role="button" aria-label="Read case study: Coursera — Content design operations: enterprise design system infrastructure">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Coursera</span>
-                <span class="case-year">Nov 2020 – Nov 2022</span>
+                <span class="case-year">Nov 2020–Nov 2022</span>
               </div>
               <h3>Content design operations: enterprise design system infrastructure</h3>
               <p class="case-summary">
@@ -634,9 +723,9 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="coursera-design-ops">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
         </div>
@@ -653,12 +742,11 @@ footer.site-footer {
         </div>
 
         <div class="case-grid">
-          <!-- 4. Coursera Academic Integrity -->
-          <article class="case-card" data-project="coursera-academic-integrity">
+          <article class="case-card" data-project="coursera-academic-integrity" data-case="coursera-academic-integrity" tabindex="0" role="button" aria-label="Read case study: Coursera — Academic integrity and trust systems">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Coursera</span>
-                <span class="case-year">2022</span>
+                <span class="case-year">Nov 2020–Nov 2022</span>
               </div>
               <h3>Academic integrity and trust systems</h3>
               <p class="case-summary">
@@ -675,18 +763,17 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="coursera-academic-integrity">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
 
-          <!-- 5. Airbnb Self-Serve Enablement -->
-          <article class="case-card" data-project="airbnb-self-serve">
+          <article class="case-card" data-project="airbnb-self-serve" data-case="airbnb-self-serve" tabindex="0" role="button" aria-label="Read case study: Airbnb — Content design for self-serve enablement">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Airbnb</span>
-                <span class="case-year">Feb 2023 – Jul 2023</span>
+                <span class="case-year">Feb–Jul 2023</span>
               </div>
               <h3>Content design for self-serve enablement</h3>
               <p class="case-summary">
@@ -700,18 +787,17 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="airbnb-self-serve">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
 
-          <!-- 6. Coursera Degree Application Form & Admissions Architecture -->
-          <article class="case-card" data-project="coursera-degree-application">
+          <article class="case-card" data-project="coursera-degree-application" data-case="coursera-degree-application" tabindex="0" role="button" aria-label="Read case study: Coursera — Global degree architecture: multi-tenant admissions">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Coursera</span>
-                <span class="case-year">2021 – 2022</span>
+                <span class="case-year">Nov 2020–Nov 2022</span>
               </div>
               <h3>Global degree architecture: multi-tenant admissions</h3>
               <p class="case-summary">
@@ -728,9 +814,9 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="coursera-degree-application">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
         </div>
@@ -747,12 +833,11 @@ footer.site-footer {
         </div>
 
         <div class="case-grid">
-          <!-- 7. Coursera Technical UX Writing & Transparent Loading States -->
-          <article class="case-card" data-project="coursera-technical-ux">
+          <article class="case-card" data-project="coursera-technical-ux" data-case="coursera-technical-ux" tabindex="0" role="button" aria-label="Read case study: Coursera — Technical UX writing: transparent loading states and Coursera Labs">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Coursera</span>
-                <span class="case-year">2020 – 2022</span>
+                <span class="case-year">Nov 2020–Nov 2022</span>
               </div>
               <h3>Technical UX writing: transparent loading states and Coursera Labs</h3>
               <p class="case-summary">
@@ -769,18 +854,17 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="coursera-technical-ux">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
 
-          <!-- 8. CSU Shiley Haynes Institute -->
-          <article class="case-card" data-project="csushipc-merger">
+          <article class="case-card" data-project="csushipc-merger" data-case="csushipc-merger" tabindex="0" role="button" aria-label="Read case study: CSU Shiley Haynes Institute — Healthcare systems: e-commerce site merger and knowledge architecture">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">CSU Shiley Haynes Institute</span>
-                <span class="case-year">Mar 2020 – Aug 2020</span>
+                <span class="case-year">Mar–Aug 2020</span>
               </div>
               <h3>Healthcare systems: e-commerce site merger and knowledge architecture</h3>
               <p class="case-summary">
@@ -794,18 +878,17 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="csushipc-merger">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
 
-          <!-- 9. Welk Resorts Enterprise Migration -->
-          <article class="case-card" data-project="welk-resorts">
+          <article class="case-card" data-project="welk-resorts" data-case="welk-resorts" tabindex="0" role="button" aria-label="Read case study: Welk Resorts — Hospitality systems: enterprise content migration and multi-vendor governance">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Welk Resorts</span>
-                <span class="case-year">Dec 2019 – Jan 2020</span>
+                <span class="case-year">Dec 2019–Jan 2020</span>
               </div>
               <h3>Hospitality systems: enterprise content migration and multi-vendor governance</h3>
               <p class="case-summary">
@@ -819,18 +902,17 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="welk-resorts">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
 
-          <!-- 10. Tiffiney Graham -->
-          <article class="case-card" data-project="tiffiney-graham">
+          <article class="case-card" data-project="tiffiney-graham" data-case="tiffiney-graham" tabindex="0" role="button" aria-label="Read case study: Tiffiney Graham — Real estate systems: digital and AI operational transformation">
             <div class="case-top">
               <div class="case-badge-row">
                 <span class="case-client">Tiffiney Graham</span>
-                <span class="case-year">Jan 2024 – Mar 2025</span>
+                <span class="case-year">Jan 2024–Mar 2025</span>
               </div>
               <h3>Real estate systems: digital and AI operational transformation</h3>
               <p class="case-summary">
@@ -847,9 +929,9 @@ footer.site-footer {
               </div>
             </div>
             <div class="case-actions">
-              <button class="case-trigger" type="button" data-case="tiffiney-graham">
-                <span>Read case study</span> <span class="arrow">&rarr;</span>
-              </button>
+              <span class="case-trigger">
+                <span>Read case study</span> <span class="arrow" aria-hidden="true">&rarr;</span>
+              </span>
             </div>
           </article>
         </div>
@@ -894,7 +976,6 @@ footer.site-footer {
 
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-row">
@@ -904,10 +985,10 @@ footer.site-footer {
         </div>
         <div class="footer-socials">
           <a href="https://linkedin.com/in/deiadora" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.63 1.63 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/></svg>
           </a>
           <a href="https://instagram.com/deiadora_" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </a>
         </div>
       </div>
@@ -924,7 +1005,7 @@ footer.site-footer {
 </div><!-- /#portfolio-index -->
 
 <!-- =========================================================================
-     FULL-PAGE CASE STUDY READER VIEW (Triggered by "Read case study")
+     FULL-PAGE CASE STUDY READER VIEW
      ========================================================================= -->
 <div class="case-reader-view" id="case-reader" role="region" aria-label="Full case study reader">
   <div class="reader-topbar">
@@ -936,16 +1017,14 @@ footer.site-footer {
         <div class="reader-nav-group">
           <button class="btn-nav" type="button" id="reader-prev-btn">&larr; Previous</button>
           <button class="btn-nav" type="button" id="reader-next-btn">Next &rarr;</button>
-          <button class="btn-nav" id="reader-theme-btn" type="button">Dark</button>
+          <button class="btn-nav" id="reader-theme-btn" type="button" aria-label="Switch to light theme">Light</button>
         </div>
       </div>
     </div>
   </div>
 
   <article class="reader-article">
-    <div class="wrap-reader" id="reader-content">
-      <!-- Full end-to-end case study rendered dynamically here -->
-    </div>
+    <div class="wrap-reader" id="reader-content"></div>
   </article>
 </div>
 
@@ -976,34 +1055,56 @@ footer.site-footer {
 <script>
 "use strict";
 
-/* Theme Switcher */
-const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
-let themeName = 'dark';
-let themeManual = false;
+/* Accessibility Announcer */
+const announcer = document.getElementById('a11y-announcer');
+function announce(msg) {
+  announcer.textContent = '';
+  window.setTimeout(() => { announcer.textContent = msg; }, 50);
+}
 
-function applyTheme(name) {
+/* Destination-Labeled Theme Switcher with Persistence */
+const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+const btnTheme = document.getElementById('btn-theme');
+const themeLabel = document.getElementById('theme-label');
+const readerThemeBtn = document.getElementById('reader-theme-btn');
+let themeName = 'dark';
+
+function applyTheme(name, persist, announceIt) {
   themeName = (name === 'light') ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', themeName);
-  const label = (themeName === 'dark' ? 'Dark' : 'Light');
-  document.getElementById('theme-label').textContent = label;
-  document.getElementById('reader-theme-btn').textContent = label;
-  document.getElementById('btn-theme').setAttribute('aria-pressed', themeName === 'light' ? 'true' : 'false');
+
+  const destLabel = (themeName === 'dark') ? 'Light' : 'Dark';
+  const destAria  = (themeName === 'dark') ? 'Switch to light theme' : 'Switch to dark theme';
+
+  themeLabel.textContent = destLabel;
+  btnTheme.setAttribute('aria-label', destAria);
+  readerThemeBtn.textContent = destLabel;
+  readerThemeBtn.setAttribute('aria-label', destAria);
+
+  if (persist) {
+    try { localStorage.setItem('deiadora-theme', themeName); } catch (e) {}
+  }
+  if (announceIt) announce('Switched to ' + themeName + ' theme.');
 }
 
-document.getElementById('btn-theme').addEventListener('click', () => {
-  themeManual = true;
-  applyTheme(themeName === 'dark' ? 'light' : 'dark');
-});
-document.getElementById('reader-theme-btn').addEventListener('click', () => {
-  themeManual = true;
-  applyTheme(themeName === 'dark' ? 'light' : 'dark');
-});
+function toggleTheme() {
+  applyTheme(themeName === 'dark' ? 'light' : 'dark', true, true);
+}
+
+btnTheme.addEventListener('click', toggleTheme);
+readerThemeBtn.addEventListener('click', toggleTheme);
+
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('deiadora-theme'); } catch (e) {}
+applyTheme(savedTheme || (mqDark.matches ? 'dark' : 'light'), false, false);
+
 if (mqDark.addEventListener) {
   mqDark.addEventListener('change', e => {
-    if (!themeManual) applyTheme(e.matches ? 'dark' : 'light');
+    let stored = null;
+    try { stored = localStorage.getItem('deiadora-theme'); } catch (err) {}
+    if (!stored) applyTheme(e.matches ? 'dark' : 'light', false, false);
   });
 }
-applyTheme(mqDark.matches ? 'dark' : 'light');
 
 /* Tier Filtering */
 const filterTabs = document.querySelectorAll('.f-tab');
@@ -1022,12 +1123,11 @@ filterTabs.forEach(tab => {
     tierSections.forEach(section => {
       section.style.display = (filter === 'all' || section.getAttribute('data-tier') === filter) ? 'block' : 'none';
     });
+    announce('Showing ' + tab.textContent.trim() + '.');
   });
 });
 
-/* ===========================================================================
-   FULL END-TO-END CASE STUDY REPOSITORY (ALL 10 PROJECTS — SENTENCE CASE)
-   =========================================================================== */
+/* Full End-to-End Case Study Repository (All 10 Projects) */
 const CASE_ORDER = [
   "airbnb-ai-ops",
   "luxe-incentives",
@@ -1047,7 +1147,7 @@ const CASE_DATA = {
     title: "AI and content ops: engineering durable semantic infrastructure",
     subtitle: "Originating the CEO-approved executive proposal for Airbnb’s first AI-assisted Help Center content model—consolidating 7 style guides into semantic tokens in Contentful and establishing human-in-the-loop governance across 61 languages.",
     role: "Senior content designer and AI ops lead",
-    timeline: "Feb 2023 – Jul 2023",
+    timeline: "Feb–Jul 2023",
     scope: "61 languages · Help Center, Smart Solutions, and Ambassador tooling",
     impact: "CEO-approved AI content architecture in active production through 2026",
     durability: "Playbooks, briefing templates, evaluation rubrics, and Contentful semantic tokens remained in active daily production across conversational AI and Smart Solutions workstreams.",
@@ -1067,17 +1167,16 @@ const CASE_DATA = {
     takeaway: "When linguistic rules are structured as machine-readable infrastructure with clear human-in-the-loop guardrails, AI scales clarity rather than compounding policy drift.",
     testimonial: null
   },
-
   "luxe-incentives": {
     client: "Luxe Incentives",
     title: "Business and AI transformation: executive alignment and non-extractive ops",
     subtitle: "Rebuilding operations for a six-person corporate incentives firm, standing up a connected stack (HubSpot, Airtable, custom GPTs, Canva), and creating branded InDesign proposals that won major accounts.",
     role: "Strategic systems and AI advisory lead",
-    timeline: "Dec 2023 – Jun 2024",
+    timeline: "Dec 2023–Jun 2024",
     scope: "Six-person executive and account team · Sales, marketing, and operations",
     impact: "Won enterprise accounts including Abbott, Rocket Money, and Celebrity Cruises",
     durability: "Strategic roadmaps, Airtable databases, HubSpot pipelines, and proposal templates integrated directly into executive onboarding and quarterly sales execution.",
-    context: "Luxe Incentives designs high-touch corporate incentive travel and executive reward programs where relationship trust and bespoke storytelling close six- and seven-figure enterprise contracts.",
+    context: "Luxe Incentives designs high-touch corporate incentive travel and executive reward programs where relationship trust and bespoke storytelling close six-and seven-figure enterprise contracts.",
     challenge: "A lean six-person team was hitting operational bottlenecks during peak sales cycles. Bespoke proposal synthesis, destination research, and multi-stakeholder itinerary creation required hours of manual coordination across disconnected spreadsheets and documents—pulling leadership away from client stewardship.",
     thinking: "Systemic transformation only sticks when leadership aligns on where friction actually lives. Rather than introducing generic automation that flattened their bespoke voice, I mapped the end-to-end sales and delivery workflow first—using structured databases and custom AI assistants to absorb repetitive research and formatting while preserving human authorship on client strategy.",
     deliverables: [
@@ -1097,13 +1196,12 @@ const CASE_DATA = {
       role: "Chief Incentive Strategist, Luxe Incentives"
     }
   },
-
   "coursera-design-ops": {
     client: "Coursera",
     title: "Content design operations: building Coursera’s content design system from zero",
     subtitle: "Standing up Coursera’s first content design practice, auditing every platform UI component over two years, benchmarking five industry design systems, and embedding single-source guidelines into Figma, Storybook, and Confluence.",
     role: "Content design lead (design systems and operations)",
-    timeline: "Nov 2020 – Nov 2022",
+    timeline: "Nov 2020–Nov 2022",
     scope: "200+ designers, PMs, and engineers across 4 product organizations",
     impact: "Platform-wide Content Design System adopted across consumer, degree, enterprise, and government surfaces",
     durability: "Official Content Design Guidelines remained embedded in Coursera’s Storybook and Confluence documentation after departure.",
@@ -1161,13 +1259,12 @@ const CASE_DATA = {
       role: "Former Coursera Design System Lead"
     }
   },
-
   "coursera-academic-integrity": {
     client: "Coursera",
     title: "Academic integrity and trust systems",
     subtitle: "Re-engineering adversarial anti-cheating flags into calm, educative honor-code pauses—de-escalating learner anxiety, safeguarding completion rates, and maintaining accredited partner standards.",
     role: "Lead product content designer",
-    timeline: "2022",
+    timeline: "Nov 2020–Nov 2022",
     scope: "Graded assessments, peer-reviewed assignments, and accredited degree exams",
     impact: "Preserved verified course completion rates while reducing repeat honor-code violations",
     durability: "Established the platform pattern for educational honor-code interventions across high-stakes exam and assignment submission surfaces.",
@@ -1196,13 +1293,12 @@ const CASE_DATA = {
       role: "Software Engineer, Netflix (Coursera cross-product partner)"
     }
   },
-
   "airbnb-self-serve": {
     client: "Airbnb",
     title: "Content design for self-serve enablement: choice architecture at global scale",
     subtitle: "Leading an eight-week structured content experiment that became Airbnb’s first self-serve refund resolution experience—rewriting 400+ taxonomy labels across 61 locales and deflecting an estimated $3M+ in annualized support overhead.",
     role: "Senior content designer, core support and self-serve enablement",
-    timeline: "Feb 2023 – Jul 2023",
+    timeline: "Feb–Jul 2023",
     scope: "61 locales · 400+ taxonomy labels · ID verification, on-trip issues, and refunds",
     impact: "Deflected an estimated $3M+ in annualized global support overhead",
     durability: "Non-judgmental decision flows and standardized taxonomy labels integrated across federated ML search, Smart Solutions chat, and Ambassador agent tooling.",
@@ -1222,13 +1318,12 @@ const CASE_DATA = {
     takeaway: "When an interface eliminates coercive friction and shows transparent financial math during moments of stress, users resolve disputes quickly without needing human escalation.",
     testimonial: null
   },
-
   "coursera-degree-application": {
     client: "Coursera",
     title: "Global degree architecture: multi-tenant admissions and marketing templates",
     subtitle: "Partnering with Product Designer Rahul Kothari to audit international university admissions and build a canonical multi-page application framework, alongside redesigning 6 of 8 universal degree marketing templates.",
     role: "Lead product content designer (partnered with Rahul Kothari, product designer)",
-    timeline: "2021 – 2022",
+    timeline: "Nov 2020–Nov 2022",
     scope: "Domestic and international accredited degree programs (US, UK, EU, India, LATAM)",
     impact: "Canonical multi-page application framework + 6 of 8 universal degree marketing templates adopted platform-wide",
     durability: "Established Coursera’s institutional standard across subsequent global degree launches and pre-application discovery pages.",
@@ -1251,17 +1346,16 @@ const CASE_DATA = {
       role: "Technical Product Designer, ServiceNow (Former Coursera Product Designer)"
     }
   },
-
   "coursera-technical-ux": {
     client: "Coursera",
     title: "Technical UX writing: transparent loading states and Coursera Labs",
     subtitle: "Replacing ambiguous cloud workspace provisioning spinners with staged progress timelines (45s, 90s, 120s) and time-released microcopy—lifting learner satisfaction from 67% to 72% in 8 weeks.",
     role: "Lead technical content designer, Coursera Labs and Guided Projects",
-    timeline: "2020 – 2022",
+    timeline: "Nov 2020–Nov 2022",
     scope: "Coursera Labs, Guided Projects, and platform-wide latency patterns",
     impact: "Lifted learner satisfaction from 67% to 72% in 8 weeks and reduced redundant cloud container reloads",
     durability: "Staged progress timelines and time-released loading patterns were embedded into the Content Design System and adopted across non-programming platform surfaces.",
-    context: "Coursera Labs and Guided Projects enabled learners to run real cloud workspaces (Jupyter Notebooks, VS Code, RStudio, and cloud consoles) directly in the browser without local setup—requiring 1 to 3 minutes of backend container provisioning.",
+    context: "Coursera Labs and Guided Projects enabled learners to run real cloud workspaces (Jupyter Notebooks, VS Code, RStudio, and cloud consoles) directly in the browser without local setup—requiring 1–3 minutes of backend container provisioning.",
     challenge: "An ambiguous spinner ('Connecting...') and cryptic failure states ('Error: Lab failed to launch, wait a few minutes') trapped learners in cognitive uncertainty. Learners assumed the browser had frozen, triggered frantic page refreshes that restarted container spin-up, drove up cloud compute costs, and abandoned labs.",
     thinking: "Latency is not only a backend engineering metric; it is a user-experience threshold of uncertainty. When learners can see which provisioning step is happening, how long it typically takes, and what productive action they can take while waiting, refresh-induced failures drop immediately.",
     deliverables: [
@@ -1286,13 +1380,12 @@ const CASE_DATA = {
       role: "Product, icanpreneur (Former Coursera Labs PM)"
     }
   },
-
   "csushipc-merger": {
     client: "CSU Shiley Haynes Institute",
     title: "Healthcare systems: e-commerce site merger and knowledge architecture",
     subtitle: "Consolidating two disparate healthcare storefronts into a unified platform for 130+ clinical courses, establishing 11 modular content models, vetting agency RFPs under CSU budget constraints, and saving ~$4,000/month in ad waste.",
     role: "Information architect and lead content strategist",
-    timeline: "Mar 2020 – Aug 2020",
+    timeline: "Mar–Aug 2020",
     scope: "2 websites merged · 130+ clinical continuing-education courses",
     impact: "11 modular content models, in-house consolidation, and ~$4,000/month in Google Ads waste eliminated",
     durability: "Eleven foundational content models, clinical course taxonomy, healthcare editorial style guide, and branded email templates established the permanent infrastructure for the Institute.",
@@ -1312,13 +1405,12 @@ const CASE_DATA = {
     takeaway: "Structured content modeling turns sprawling institutional course catalogs into clear, high-trust clinical wayfinding.",
     testimonial: null
   },
-
   "welk-resorts": {
     client: "Welk Resorts",
     title: "Hospitality systems: enterprise content migration and multi-vendor governance",
     subtitle: "Organizing, editing, and migrating 80+ pages and 1,500+ assets into Drupal 8 within an 8-week deadline across two external development agencies, resolving 100+ QA bugs, and supporting a launch that yielded $135M in Q1 2020 bookings.",
     role: "Content operations lead, information architect, and QA lead",
-    timeline: "Dec 2019 – Jan 2020",
+    timeline: "Dec 2019–Jan 2020",
     scope: "80+ pages · 1,500+ media assets · 8 resort destinations · 2 external dev partners",
     impact: "On-time 8-week Drupal 8 launch supporting $135M in Q1 2020 rental bookings",
     durability: "Established the enterprise asset naming taxonomy for 1,500+ files, DAM governance recommendations, WCAG accessibility metadata standards, and compliance playbooks.",
@@ -1338,13 +1430,12 @@ const CASE_DATA = {
     takeaway: "Rigorous asset taxonomy, clear cross-vendor handoffs, and disciplined QA triage turn tight enterprise deadlines into predictable delivery.",
     testimonial: null
   },
-
   "tiffiney-graham": {
     client: "Tiffiney Graham",
     title: "Real estate systems: digital and AI operational transformation",
     subtitle: "Engineering end-to-end buyer, seller, and investor journeys, Lofty CRM/AI integrations, and multi-channel launch playbooks that propelled the client to #1 real estate agent in Columbus (RealTrends 2024) and Top 5 in Georgia.",
     role: "Systems and AI advisory lead",
-    timeline: "Jan 2024 – Mar 2025",
+    timeline: "Jan 2024–Mar 2025",
     scope: "CRM/CMS architecture, AI-assisted nurture workflows, and multi-channel listing launches",
     impact: "#1 real estate agent in Columbus (RealTrends 2024), Top 5 in Georgia, and 13 homes closed in a slow month",
     durability: "Repeatable CRM/AI nurture sequences, customer journey maps, and brand guidelines transferred cleanly to an internal junior marketer.",
@@ -1369,9 +1460,7 @@ const CASE_DATA = {
   }
 };
 
-/* ===========================================================================
-   FULL-PAGE CASE STUDY READER ENGINE
-   =========================================================================== */
+/* Full-Page Case Study Reader Engine */
 const caseReader = document.getElementById('case-reader');
 const readerContent = document.getElementById('reader-content');
 const readerBackBtn = document.getElementById('reader-back-btn');
@@ -1385,9 +1474,7 @@ function openCaseStudy(key, updateHash = true) {
   if (idx === -1 || !data) return;
 
   currentCaseIndex = idx;
-  if (updateHash) {
-    history.replaceState(null, '', '#' + key);
-  }
+  if (updateHash) history.replaceState(null, '', '#' + key);
 
   const prevKey = idx > 0 ? CASE_ORDER[idx - 1] : null;
   const nextKey = idx < CASE_ORDER.length - 1 ? CASE_ORDER[idx + 1] : null;
@@ -1402,22 +1489,10 @@ function openCaseStudy(key, updateHash = true) {
     <p class="r-subtitle">${data.subtitle}</p>
 
     <div class="r-meta-grid">
-      <div class="r-meta-item">
-        <label>Role</label>
-        <span>${data.role}</span>
-      </div>
-      <div class="r-meta-item">
-        <label>Timeline</label>
-        <span>${data.timeline}</span>
-      </div>
-      <div class="r-meta-item">
-        <label>Scope</label>
-        <span>${data.scope}</span>
-      </div>
-      <div class="r-meta-item">
-        <label>Measured impact</label>
-        <span>${data.impact}</span>
-      </div>
+      <div class="r-meta-item"><label>Role</label><span>${data.role}</span></div>
+      <div class="r-meta-item"><label>Timeline</label><span>${data.timeline}</span></div>
+      <div class="r-meta-item"><label>Scope</label><span>${data.scope}</span></div>
+      <div class="r-meta-item"><label>Measured impact</label><span>${data.impact}</span></div>
     </div>
 
     ${data.durability ? `
@@ -1449,12 +1524,8 @@ function openCaseStudy(key, updateHash = true) {
 
       ${data.table ? `
         <table class="r-table">
-          <thead>
-            <tr>${data.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
-          </thead>
-          <tbody>
-            ${data.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
-          </tbody>
+          <thead><tr>${data.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${data.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       ` : ''}
 
@@ -1497,9 +1568,7 @@ function openCaseStudy(key, updateHash = true) {
     <section class="r-sec">
       <div class="r-sec-num">04 // Outcomes and durability</div>
       <h2>Measurable results</h2>
-      <ul class="r-list">
-        ${data.outcomes.map(item => `<li>${item}</li>`).join('')}
-      </ul>
+      <ul class="r-list">${data.outcomes.map(item => `<li>${item}</li>`).join('')}</ul>
       <p><strong>Key takeaway:</strong> ${data.takeaway}</p>
     </section>
 
@@ -1523,6 +1592,7 @@ function openCaseStudy(key, updateHash = true) {
   caseReader.classList.add('open');
   window.scrollTo({ top: 0, behavior: 'instant' });
   readerBackBtn.focus();
+  announce('Opened case study: ' + data.client + ', ' + data.title + '.');
 }
 
 function closeCaseStudy() {
@@ -1530,12 +1600,21 @@ function closeCaseStudy() {
   caseReader.classList.remove('open');
   history.replaceState(null, '', window.location.pathname);
   window.scrollTo({ top: 0, behavior: 'instant' });
+  announce('Returned to all 10 case studies.');
 }
 
-document.querySelectorAll('.case-trigger').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.stopPropagation();
-    openCaseStudy(btn.getAttribute('data-case'));
+/* Full-Card Click & Keyboard Handlers */
+document.querySelectorAll('.case-card[data-case]').forEach(card => {
+  card.addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (sel && sel.toString().length > 0) return;
+    openCaseStudy(card.getAttribute('data-case'));
+  });
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openCaseStudy(card.getAttribute('data-case'));
+    }
   });
 });
 
@@ -1550,27 +1629,25 @@ readerNextBtn.addEventListener('click', () => {
 /* Keyboard Shortcuts */
 window.addEventListener('keydown', e => {
   if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
-  if (e.key === 't' || e.key === 'T') {
-    themeManual = true;
-    applyTheme(themeName === 'dark' ? 'light' : 'dark');
-  }
+  if (e.key === 't' || e.key === 'T') { toggleTheme(); return; }
   if (e.key === 'Escape') {
-    closeLegalModal();
+    legalModal.classList.remove('open');
     if (caseReader.classList.contains('open')) closeCaseStudy();
   }
 });
 
-/* Direct URL Hash Support (e.g. /portfolio#coursera-design-ops) */
+/* URL Hash Routing */
 window.addEventListener('load', () => {
   const hash = window.location.hash.replace('#', '');
-  if (hash && CASE_DATA[hash]) {
-    openCaseStudy(hash, false);
-  }
+  if (hash && CASE_DATA[hash]) openCaseStudy(hash, false);
 });
 
 /* Legal Modal */
 const legalModal = document.getElementById('legal-modal');
-document.getElementById('legal-open-btn').addEventListener('click', () => legalModal.classList.add('open'));
+document.getElementById('legal-open-btn').addEventListener('click', () => {
+  legalModal.classList.add('open');
+  document.getElementById('legal-close-btn').focus();
+});
 document.getElementById('legal-close-btn').addEventListener('click', () => legalModal.classList.remove('open'));
 legalModal.addEventListener('mousedown', e => {
   if (e.target === legalModal) legalModal.classList.remove('open');
